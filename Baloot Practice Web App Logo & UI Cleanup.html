@@ -1,0 +1,3091 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <meta name="theme-color" content="#0f766e" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="بلوط | Baloot" />
+  <link rel="icon" type="image/png" href="./coloredlogowbg.png" />
+  <link rel="apple-touch-icon" href="./coloredlogowbg.png" />
+  <link id="dynamic-manifest" rel="manifest" />
+  <title>بلوط (Baloot) — بانک تمرین زبان انگلیسی</title>
+
+  <!-- Load Tailwind CSS for responsive layout & utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Load Vazirmatn (for crisp Persian RTL) & Inter (for clean English/IPA) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Vazirmatn', 'Inter', 'system-ui', 'sans-serif'],
+            en: ['Inter', 'Vazirmatn', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              50: '#f0fdfa',
+              100: '#ccfbf1',
+              200: '#99f6e4',
+              600: '#0d9488',
+              700: '#0f766e',
+              800: '#115e59',
+              900: '#134e4a',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      font-family: 'Vazirmatn', 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+      overflow-x: hidden;
+      max-width: 100%;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .en-text {
+      font-family: 'Inter', 'Vazirmatn', system-ui, sans-serif;
+      direction: ltr;
+      unicode-bidi: isolate;
+      overflow-wrap: anywhere;
+      word-break: break-word;
+    }
+
+    .token-pill {
+      transition: transform 0.14s ease, background-color 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      max-width: 100%;
+      white-space: normal;
+      text-align: center;
+      line-height: 1.35;
+    }
+
+    .token-pill:active {
+      transform: scale(0.96);
+    }
+
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.22s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 selection:bg-teal-100 selection:text-teal-900 overflow-x-hidden">
+
+  <!-- Top Navigation Bar -->
+  <header class="sticky top-0 z-30 w-full bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="w-full max-w-3xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0 flex-1">
+        <button
+          id="btn-home-logo"
+          type="button"
+          onclick="navigateToHome()"
+          class="flex items-center gap-2 sm:gap-2.5 text-right focus:outline-none group min-w-0"
+        >
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-amber-50 border border-amber-200/80 text-teal-800 flex items-center justify-center font-extrabold text-base sm:text-lg shadow-sm overflow-hidden shrink-0">
+            <img
+              src="./coloredlogowbg.png"
+              alt="لوگوی بلوط"
+              class="w-full h-full object-contain p-0.5"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <span class="hidden w-full h-full items-center justify-center bg-teal-700 text-white">ب</span>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span class="font-extrabold text-sm sm:text-lg text-slate-900 leading-tight">بلوط</span>
+              <span class="en-text text-[11px] sm:text-xs font-semibold px-1.5 sm:px-2 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">Baloot</span>
+            </div>
+            <p class="text-[10px] sm:text-xs text-slate-500 truncate">بانک تمرین تعاملی • بدون نیاز به اینترنت</p>
+          </div>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button
+          id="btn-reset-progress"
+          type="button"
+          onclick="openResetModal()"
+          class="px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl text-[11px] sm:text-xs font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 border border-rose-200 transition whitespace-nowrap"
+        >
+          ریست آمار
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main App Container -->
+  <main id="app-root" class="flex-1 w-full max-w-3xl mx-auto px-3 sm:px-4 py-4 sm:py-5 pb-20 overflow-x-hidden"></main>
+
+  <!-- Reset Progress Confirmation Modal (no native confirm()) -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/50 backdrop-blur-xs p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-5 sm:p-6 shadow-xl border border-slate-200 animate-fade-up">
+      <h2 class="text-base sm:text-lg font-extrabold text-slate-900 mb-2">پاک کردن آمار و پیشرفت؟</h2>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed mb-5">
+        تمام پاسخ‌های ثبت‌شده، امتیازها و لیست غلط‌های ذخیره شده روی این دستگاه پاک می‌شوند.
+      </p>
+      <div class="flex items-center gap-2.5">
+        <button type="button" onclick="closeResetModal()" class="flex-1 py-2.5 px-4 rounded-2xl bg-slate-100 text-slate-700 font-bold text-sm hover:bg-slate-200 transition">
+          انصراف
+        </button>
+        <button type="button" onclick="confirmResetProgress()" class="flex-1 py-2.5 px-4 rounded-2xl bg-rose-600 text-white font-bold text-sm hover:bg-rose-700 transition">
+          بله، پاک شود
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. STORAGE & STATE MANAGEMENT
+       -------------------------------------------------------------------------
+       Stores user progress per questionId in localStorage so progress persists
+       across sessions and when new questions or levels are added in updates.
+    ========================================================================= */
+    const STORAGE_KEY = 'baloot_practice_progress_v1';
+
+    const appState = {
+      view: 'home', // 'home' | 'session' | 'practice' | 'summary'
+      selectedLevelId: 'trunks2',
+      selectedSessionId: null,
+      categoryFilter: 'all', // 'all' | 'mcq' | 'scrambled' | 'mistakes'
+      practiceQueue: [], // array of question objects in current run
+      currentIndex: 0,
+      readingOpen: false,
+
+      // Per-question live interaction state (for current session view)
+      selectedOptionIndex: null,
+      scrambledSelectedTokens: [], // array of { uid, text, isDistractor }
+      scrambledPoolTokens: [],     // array of { uid, text, isDistractor }
+      isSubmitted: false,
+      isCurrentCorrect: false,
+      showHint: false,
+
+      // Summary tracking for the active run
+      runStats: {
+        total: 0,
+        correct: 0,
+        wrong: 0,
+        wrongQuestionIds: []
+      },
+
+      // Persistent map: { [questionId]: { attempts, correctCount, lastResult: 'correct'|'wrong', updatedAt } }
+      progress: {}
+    };
+
+    function loadProgress() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === 'object') {
+            appState.progress = parsed;
+          }
+        }
+      } catch (err) {
+        console.error('Error loading progress from localStorage:', err);
+        appState.progress = {};
+      }
+    }
+
+    function saveProgress() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState.progress));
+      } catch (err) {
+        console.error('Error saving progress to localStorage:', err);
+      }
+    }
+
+    function recordQuestionResult(questionId, isCorrect) {
+      const prev = appState.progress[questionId] || {
+        attempts: 0,
+        correctCount: 0,
+        lastResult: null
+      };
+      appState.progress[questionId] = {
+        attempts: prev.attempts + 1,
+        correctCount: prev.correctCount + (isCorrect ? 1 : 0),
+        lastResult: isCorrect ? 'correct' : 'wrong',
+        updatedAt: Date.now()
+      };
+      saveProgress();
+    }
+
+    function openResetModal() {
+      const el = document.getElementById('reset-modal');
+      el.classList.remove('hidden');
+      el.classList.add('flex');
+    }
+
+    function closeResetModal() {
+      const el = document.getElementById('reset-modal');
+      el.classList.add('hidden');
+      el.classList.remove('flex');
+    }
+
+    function confirmResetProgress() {
+      appState.progress = {};
+      saveProgress();
+      closeResetModal();
+      renderApp();
+    }
+
+    function setupWebAppManifest() {
+      try {
+        const manifestLink = document.getElementById('dynamic-manifest');
+        if (!manifestLink) return;
+        const iconUrl = new URL('./coloredlogowbg.png', window.location.href).href;
+        const startUrl = window.location.href;
+        const manifestData = {
+          name: 'بلوط - تمرین زبان انگلیسی',
+          short_name: 'بلوط',
+          start_url: startUrl,
+          display: 'standalone',
+          background_color: '#f8fafc',
+          theme_color: '#0f766e',
+          icons: [
+            {
+              src: iconUrl,
+              sizes: '192x192',
+              type: 'image/png',
+              purpose: 'any maskable'
+            },
+            {
+              src: iconUrl,
+              sizes: '512x512',
+              type: 'image/png',
+              purpose: 'any maskable'
+            }
+          ]
+        };
+        const blob = new Blob([JSON.stringify(manifestData)], { type: 'application/manifest+json' });
+        manifestLink.setAttribute('href', URL.createObjectURL(blob));
+      } catch (err) {
+        console.error('Error setting up dynamic manifest:', err);
+      }
+    }
+
+    /* =========================================================================
+       2. MODULAR CURRICULUM & QUESTION BANK
+       -------------------------------------------------------------------------
+       Designed so you can easily add more questions inside any session, or add
+       a new level (such as C1 / Part C) in BALOOT_CURRICULUM and
+       BALOOT_SESSIONS without changing the UI engine.
+    ========================================================================= */
+    const BALOOT_CURRICULUM = [
+      {
+        id: 'roots1',
+        code: 'A1',
+        title: 'Roots 1',
+        faSubtitle: 'سطح مقدماتی ۱ (جلسات ۱ تا ۱۰)',
+        order: 1,
+        sessions: [
+          { number: 1, topic: 'معرفی، حروف و سلام‌وعلیک پایه' },
+          { number: 2, topic: 'فعل to be و ضمیرهای فاعلی' },
+          { number: 3, topic: 'اعداد، زمان و اشیای روزمره' },
+          { number: 4, topic: 'حال ساده: جملات مثبت و منفی' },
+          { number: 5, topic: 'حال ساده: سؤال و قیدهای تکرار' },
+          { number: 6, topic: 'مرور و آزمون واحد ۱' },
+          { number: 7, topic: 'حال استمراری برای کارهای همین الان' },
+          { number: 8, topic: 'حال ساده در برابر حال استمراری' },
+          { number: 9, topic: 'داشتن و مالکیت (have got / possessive)' },
+          { number: 10, topic: 'مرور و آزمون واحد ۲' }
+        ]
+      },
+      {
+        id: 'roots2',
+        code: 'A2',
+        title: 'Roots 2',
+        faSubtitle: 'سطح مقدماتی ۲ (جلسات ۱ تا ۱۰)',
+        order: 2,
+        sessions: [
+          { number: 1, topic: 'گذشته ساده فعل to be و افعال باقاعده' },
+          { number: 2, topic: 'گذشته ساده افعال بی‌قاعده، منفی و سؤالی' },
+          { number: 3, topic: 'گذشته استمراری و when / while' },
+          { number: 4, topic: 'مقایسه‌ای‌ها، عالی‌ها و قیدها' },
+          { number: 5, topic: 'آینده با be going to و will' },
+          { number: 6, topic: 'مرور و آزمون واحد ۱' },
+          { number: 7, topic: 'حال کامل پایه و تجربه زندگی' },
+          { number: 8, topic: 'افعال کمکی توانایی، اجازه و درخواست' },
+          { number: 9, topic: 'اسم‌های شمارش‌پذیر/غیرشمارش‌پذیر و مقدارنماها' },
+          { number: 10, topic: 'مرور و آزمون واحد ۲' }
+        ]
+      },
+      {
+        id: 'trunks1',
+        code: 'B1',
+        title: 'Trunks 1',
+        faSubtitle: 'سطح متوسط B1 (جلسات ۱ تا ۲۴)',
+        order: 3,
+        sessions: [
+          { number: 1, topic: 'مرور حال، افعال حالتی و معرفی IPA' },
+          { number: 2, topic: 'گذشته ساده، صفت و قید و مصوت‌های کوتاه' },
+          { number: 3, topic: 'گذشته استمراری و مصوت‌های بلند/مرکب' },
+          { number: 4, topic: 'کلمات ربط روایت، حروف تعریف و صامت‌ها' },
+          { number: 5, topic: 'حال کامل (۱) و تلفظ -s و -ed' },
+          { number: 6, topic: 'مرور و آزمون واحد ۱' },
+          { number: 7, topic: 'حال کامل (۲): for و since و تکیه کلمه' },
+          { number: 8, topic: 'حال کامل در برابر گذشته ساده' },
+          { number: 9, topic: 'آینده: will، going to، حال استمراری و ساده' },
+          { number: 10, topic: 'مقایسه کامل، as...as و too / enough' },
+          { number: 11, topic: 'مقدارنماها (Quantifiers) و پیوستگی کلمات' },
+          { number: 12, topic: 'مرور و آزمون واحد ۲' },
+          { number: 13, topic: 'افعال کمکی الزام و اجازه و آهنگ سؤال' },
+          { number: 14, topic: 'توصیه کردن و ضمیرهای انعکاسی' },
+          { number: 15, topic: 'حدس زدن با افعال کمکی و ضمیرهای مرکب' },
+          { number: 16, topic: 'شرطی نوع اول و هم‌آواها' },
+          { number: 17, topic: 'شرطی نوع دوم (پایه) و شکل‌های کوتاه' },
+          { number: 18, topic: 'مرور و آزمون واحد ۳' },
+          { number: 19, topic: 'مجهول حال و گذشته ساده' },
+          { number: 20, topic: 'جمله‌های موصولی (Relative Clauses)' },
+          { number: 21, topic: 'نقل قول غیرمستقیم جمله خبری' },
+          { number: 22, topic: 'used to و الگوهای فعل (to / -ing)' },
+          { number: 23, topic: 'Question Tags و سؤال‌های غیرمستقیم' },
+          { number: 24, topic: 'مرور نهایی و آزمون B1' }
+        ]
+      },
+      {
+        id: 'trunks2',
+        code: 'B2',
+        title: 'Trunks 2',
+        faSubtitle: 'سطح نیمه‌پیشرفته B2 (جلسات ۱ تا ۲۴)',
+        order: 4,
+        sessions: [
+          { number: 1, topic: 'زمان‌های روایت (Narrative Tenses)' },
+          { number: 2, topic: 'گذشته کامل و گذشته کامل استمراری' },
+          { number: 3, topic: 'حال کامل ساده در برابر استمراری' },
+          { number: 4, topic: 'used to، would، be/get used to و تفضیلی دوتایی' },
+          { number: 5, topic: 'افعال دوکلمه‌ای و ساخت واژه' },
+          { number: 6, topic: 'مرور و آزمون واحد ۱' },
+          { number: 7, topic: 'آینده استمراری و مرور زمان‌های آینده' },
+          { number: 8, topic: 'آینده کامل و جمله‌های زمانی' },
+          { number: 9, topic: 'شرطی صفر و اول و جایگزین‌های if' },
+          { number: 10, topic: 'شرطی نوع دوم، wish و would rather' },
+          { number: 11, topic: 'شرطی نوع سوم، شرطی مختلط و افسوس گذشته' },
+          { number: 12, topic: 'مرور و آزمون واحد ۲' },
+          { number: 13, topic: 'مجهول در همه زمان‌ها' },
+          { number: 14, topic: 'مجهول گزارشی و Causative' },
+          { number: 15, topic: 'نقل قول غیرمستقیم جمله خبری' },
+          { number: 16, topic: 'نقل قول سؤال، دستور و فعل‌های گزارشی' },
+          { number: 17, topic: 'حدس زدن در حال و گذشته (Modals of Deduction)' },
+          { number: 18, topic: 'مرور و آزمون واحد ۳' },
+          { number: 19, topic: 'جمله‌های موصولی پیشرفته' },
+          { number: 20, topic: 'عبارت‌های وصفی (Participle Clauses)' },
+          { number: 21, topic: 'پیشرفته Infinitive و Gerund' },
+          { number: 22, topic: 'کلمه‌های ربط تضاد، دلیل و نتیجه' },
+          { number: 23, topic: 'تأکید و وارونگی (Emphasis & Inversion)' },
+          { number: 24, topic: 'مرور نهایی و آزمون B2' }
+        ]
+      }
+      /* Future expansion example:
+      ,{
+        id: 'c1_part_c',
+        code: 'C1',
+        title: 'Part C / Trunks 3',
+        faSubtitle: 'بخش C پیشرفته',
+        order: 5,
+        sessions: [ ... ]
+      }
+      */
+    ];
+
+    /* Rich authentic practice items drawn from uploaded Baloot PDFs */
+    const AUTHENTIC_SESSION_DATA = {
+      trunks1_s21: {
+        reading: {
+          title: 'An Interview with a Traveler',
+          paragraphs: [
+            'Ladan is a journalist. Last week she interviewed Nima, a traveler who had just come back from a one-year trip around South America.',
+            '"I love traveling," said Nima. "I\'m planning a new trip for next year. I\'ve visited fifteen countries so far, and I can speak Spanish now. I will write a book about my journey. I never complained about the difficult days, because every day taught me something."',
+            'Later, Ladan wrote an article about the interview. She explained that Nima loved traveling and that he was planning a new trip for the next year. He told her that he had visited fifteen countries and that he could speak Spanish. He promised that he would write a book about his journey. He admitted that some days were hard, but he mentioned that he never complained.',
+            'At the end of the interview, Nima recommended a small village in Peru. "I will never forget it," he said. "It\'s the best place I\'ve ever seen." Ladan announced in her article that she was going to visit it. She also told her readers: "If you have the chance to travel, don\'t refuse it!"'
+          ]
+        },
+        questions: [
+          {
+            id: 't1_s21_q01',
+            category: 'reading',
+            type: 'mcq',
+            prompt: 'Nima has just returned from a one-year trip around South America.',
+            options: ['True', 'False', 'Not Given'],
+            correctIndex: 0,
+            hint: 'پاراگراف اول: Nima, a traveler who had just come back from a one-year trip around South America.'
+          },
+          {
+            id: 't1_s21_q02',
+            category: 'reading',
+            type: 'mcq',
+            prompt: 'Nima said he could not speak Spanish.',
+            options: ['True', 'False', 'Not Given'],
+            correctIndex: 1,
+            hint: 'در متن آمده: He told her that he had visited fifteen countries and that he could speak Spanish.'
+          },
+          {
+            id: 't1_s21_q03',
+            category: 'reading',
+            type: 'mcq',
+            prompt: 'Ladan refused to visit the village in Peru.',
+            options: ['True', 'False', 'Not Given'],
+            correctIndex: 1,
+            hint: 'پاراگراف چهارم: Ladan announced in her article that she was going to visit it.'
+          },
+          {
+            id: 't1_s21_q04',
+            category: 'vocabulary',
+            type: 'mcq',
+            prompt: 'He ________ that some days were hard, but he never complained.',
+            options: ['admitted', 'refused', 'interviewed', 'forgot'],
+            correctIndex: 0,
+            hint: 'admit = اعتراف کردن یا پذیرفتن واقعیت.'
+          },
+          {
+            id: 't1_s21_q05',
+            category: 'vocabulary',
+            type: 'mcq',
+            prompt: 'Nima ________ a small village in Peru at the end of the interview.',
+            options: ['recommended', 'complained', 'refused', 'hid'],
+            correctIndex: 0,
+            hint: 'recommend = توصیه و پیشنهاد کردن.'
+          },
+          {
+            id: 't1_s21_q06',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: '"I live in Shiraz," said Reza. → Reza said that he ________ in Shiraz.',
+            options: ['lives', 'lived', 'has lived', 'is living'],
+            correctIndex: 1,
+            hint: 'در نقل قول غیرمستقیم با فعل گذشته، حال ساده (live) به گذشته ساده (lived) تبدیل می‌شود.'
+          },
+          {
+            id: 't1_s21_q07',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'He ________ me that he had finished his project.',
+            options: ['said', 'told', 'spoke', 'asked'],
+            correctIndex: 1,
+            hint: 'بعد از tell معمولاً مخاطب (me) می‌آید؛ بعد از say مستقیم مخاطب نمی‌آید.'
+          },
+          {
+            id: 't1_s21_q08',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: '"I will call you tomorrow," she said. → She said she would call me ________.',
+            options: ['tomorrow', 'the next day', 'yesterday', 'ago'],
+            correctIndex: 1,
+            hint: 'قید زمان tomorrow در نقل قول غیرمستقیم به the next day تغییر می‌کند.'
+          },
+          {
+            id: 't1_s21_q09',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'کلمات را برای ساخت جمله نقل قول غیرمستقیم مرتب کنید:',
+            tokens: ['They', 'said', '(that)', 'they', 'were', 'studying', 'English.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6],
+            distractors: ['are'],
+            hint: 'حال استمراری (are studying) در نقل قول غیرمستقیم به گذشته استمراری (were studying) می‌رود.'
+          },
+          {
+            id: 't1_s21_q10',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله نقل قول زیر را مرتب کنید:',
+            tokens: ['She', 'told', 'me', '(that)', 'she', 'had', 'finished', 'her', 'project.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+            distractors: ['has'],
+            hint: 'حال کامل (have finished) در نقل قول غیرمستقیم به گذشته کامل (had finished) تبدیل می‌شود.'
+          },
+          {
+            id: 't1_s21_q11',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: '"I am going to visit Peru next year," Ladan said. → Ladan said she ________ Peru the following year.',
+            options: ['was going to visit', 'is going to visit', 'will visit', 'visited'],
+            correctIndex: 0,
+            hint: 'در نقل قول غیرمستقیم، am going to به was going to و next year به the following year تبدیل می‌شود.'
+          },
+          {
+            id: 't1_s21_q12',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'کلمات را برای ساخت جمله نقل قول با فعل say مرتب کنید:',
+            tokens: ['He', 'said', '(that)', 'he', 'had', 'gone', 'to', 'Peru.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7],
+            distractors: ['him'],
+            hint: 'بعد از say مستقیم مفعول (him/me) نمی‌آید؛ he had gone گذشته کامل است.'
+          }
+        ]
+      },
+
+      trunks1_s22: {
+        reading: {
+          title: 'Giving Up Bad Habits',
+          paragraphs: [
+            'I used to spend six hours a day on my phone. I also used to eat fast food every day, and I never used to exercise. A year ago, I decided to change my life.',
+            'First, I stopped eating fast food. At the beginning, I missed it, but I enjoyed cooking at home, and I avoided going to restaurants. The biggest temptation was the pizza shop near my office, and I needed a lot of willpower to walk past it. I couldn\'t help thinking about pizza, but I finished cooking my own healthy dinners. I also cut down on sugar.',
+            'Then I wanted to reduce my phone time. My goal was to put my phone away after 9 p.m. I promised to read a book instead, and soon I began to like it. My friends, who used to laugh at me, now ask me for advice.',
+            'I\'m not perfect. Sometimes I fail, and I forget to follow my plan. But I\'m learning to forgive myself, and I keep going. Success doesn\'t come overnight. If you want to give up a bad habit, my advice is: start small, ask for support and don\'t expect to be perfect.'
+          ]
+        },
+        questions: [
+          {
+            id: 't1_s22_q01',
+            category: 'reading',
+            type: 'mcq',
+            prompt: 'The writer exercised every day in the past.',
+            options: ['True', 'False', 'Not Given'],
+            correctIndex: 1,
+            hint: 'پاراگراف اول: I never used to exercise.'
+          },
+          {
+            id: 't1_s22_q02',
+            category: 'reading',
+            type: 'mcq',
+            prompt: 'The writer\'s friends used to laugh at him or her.',
+            options: ['True', 'False', 'Not Given'],
+            correctIndex: 0,
+            hint: 'پاراگراف سوم: My friends, who used to laugh at me, now ask me for advice.'
+          },
+          {
+            id: 't1_s22_q03',
+            category: 'vocabulary',
+            type: 'mcq',
+            prompt: 'I needed a lot of ________ to walk past the pizza shop without buying anything.',
+            options: ['willpower', 'temptation', 'goal', 'habit'],
+            correctIndex: 0,
+            hint: 'willpower = اراده و قدرت کنترل نفس.'
+          },
+          {
+            id: 't1_s22_q04',
+            category: 'vocabulary',
+            type: 'mcq',
+            prompt: 'If you want to ________ a bad habit, start with small steps.',
+            options: ['give up', 'fail', 'laugh', 'expect'],
+            correctIndex: 0,
+            hint: 'give up = ترک کردن یا دست کشیدن از کاری.'
+          },
+          {
+            id: 't1_s22_q05',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'I enjoy ________ to music while studying.',
+            options: ['listening', 'to listen', 'listen', 'listened'],
+            correctIndex: 0,
+            hint: 'فعل enjoy همیشه بعد از خود شکل V-ing می‌گیرد.'
+          },
+          {
+            id: 't1_s22_q06',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'She decided ________ a new job last month.',
+            options: ['finding', 'to find', 'find', 'found'],
+            correctIndex: 1,
+            hint: 'فعل decide با ساختار to + مصدر ساده (to find) به کار می‌رود.'
+          },
+          {
+            id: 't1_s22_q07',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: '________ you ________ to play football as a kid?',
+            options: ['Did / use', 'Did / used', 'Were / use', 'Do / used'],
+            correctIndex: 0,
+            hint: 'در حالت سؤالی با Did، از شکل ساده use to استفاده می‌شود.'
+          },
+          {
+            id: 't1_s22_q08',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'کلمات را برای ساخت جمله با used to مرتب کنید:',
+            tokens: ['I', 'used', 'to', 'spend', 'six', 'hours', 'on', 'my', 'phone.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+            distractors: ['spending'],
+            hint: 'ساختار: used to + شکل ساده فعل (spend).'
+          },
+          {
+            id: 't1_s22_q09',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'I stopped ________ fast food a year ago because I wanted to be healthier.',
+            options: ['eating', 'to eat', 'eat', 'ate'],
+            correctIndex: 0,
+            hint: 'stop + V-ing یعنی ترک کردن و متوقف کردن یک عادت یا کار.'
+          },
+          {
+            id: 't1_s22_q10',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'We were walking home and stopped ________ some water because we were thirsty.',
+            options: ['to buy', 'buying', 'buy', 'bought'],
+            correctIndex: 0,
+            hint: 'stop + to + مصدر یعنی توقف کردن به منظور انجام کاری دیگر (برای خریدن آب).'
+          },
+          {
+            id: 't1_s22_q11',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله را با avoided + V-ing مرتب کنید:',
+            tokens: ['I', 'avoided', 'going', 'to', 'restaurants', 'at', 'first.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6],
+            distractors: ['to go'],
+            hint: 'فعل avoid بعد از خود شکل V-ing می‌گیرد: avoided going.'
+          }
+        ]
+      },
+
+      trunks1_s23: {
+        reading: {
+          title: 'Two Emails',
+          paragraphs: [
+            'Email 1. From: Sara To: Ali Subject: Friday party. Hi Ali, I hope you are well. I got your invitation in my inbox yesterday. The party is at your place, isn\'t it? Could you tell me what time it starts? I would like to confirm that I\'m available because I have an appointment in the afternoon. Do you know if I should bring something? You are coming to class tomorrow, aren\'t you? Best regards, Sara',
+            'Email 2. From: Ali To: Sara Subject: Re: Friday party. Hi Sara, Yes, it is at my place. It starts at eight, I think. Could you tell me whether you can bring a dessert? That would be great. It isn\'t urgent, but please reply soon, will you? I\'ll forward you the address in another email. And yes, I\'m coming to class tomorrow. You haven\'t forgotten about the homework, have you? Don\'t forget to attach the photos from last week, will you? See you soon, Ali',
+            'After this exchange, Sara wrote back: "I can bring a cake. I don\'t know who is coming, though. Who invited Mina? Who did you invite from our class?" Ali answered that he had invited ten people, and Mina was one of them. "How long will the party last?" Sara asked. "Until midnight, I guess," he said.'
+          ]
+        },
+        questions: [
+          {
+            id: 't1_s23_q01',
+            category: 'reading',
+            type: 'mcq',
+            prompt: 'Sara has an appointment in the afternoon.',
+            options: ['True', 'False', 'Not Given'],
+            correctIndex: 0,
+            hint: 'در ایمیل اول آمده: because I have an appointment in the afternoon.'
+          },
+          {
+            id: 't1_s23_q02',
+            category: 'reading',
+            type: 'mcq',
+            prompt: 'The party will end at ten.',
+            options: ['True', 'False', 'Not Given'],
+            correctIndex: 1,
+            hint: 'پاراگراف سوم: "Until midnight, I guess," he said.'
+          },
+          {
+            id: 't1_s23_q03',
+            category: 'vocabulary',
+            type: 'mcq',
+            prompt: 'I would like to ________ that I am available on Friday.',
+            options: ['confirm', 'attach', 'forward', 'reply'],
+            correctIndex: 0,
+            hint: 'confirm = تأیید کردن و قطعی کردن.'
+          },
+          {
+            id: 't1_s23_q04',
+            category: 'vocabulary',
+            type: 'mcq',
+            prompt: 'Don\'t forget to ________ the photos from last week to your email.',
+            options: ['attach', 'inbox', 'urgent', 'regards'],
+            correctIndex: 0,
+            hint: 'attach = پیوست کردن فایل.'
+          },
+          {
+            id: 't1_s23_q05',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'You haven\'t forgotten about the homework, ________?',
+            options: ['have you', 'haven\'t you', 'did you', 'are you'],
+            correctIndex: 0,
+            hint: 'جمله منفی است (haven\'t forgotten)، پس تگ مثبت می‌شود: have you?'
+          },
+          {
+            id: 't1_s23_q06',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'Could you tell me ________?',
+            options: ['where is the bank', 'where the bank is', 'where does the bank', 'is where the bank'],
+            correctIndex: 1,
+            hint: 'در سؤال غیرمستقیم ترتیب کلمات مثل جمله خبری است: فاعل قبل از فعل (where the bank is).'
+          },
+          {
+            id: 't1_s23_q07',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'کلمات را برای ساخت سؤال غیرمستقیم مرتب کنید:',
+            tokens: ['Do', 'you', 'know', 'if', 'she', 'is', 'coming?'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6],
+            distractors: ['is', 'she'],
+            hint: 'Do you know if + فاعل (she) + فعل (is coming)?'
+          },
+          {
+            id: 't1_s23_q08',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'The party is at your place, ________?',
+            options: ['isn\'t it', 'is it', 'aren\'t you', 'doesn\'t it'],
+            correctIndex: 0,
+            hint: 'جمله مثبت با فعل is است، پس تگ سؤالی منفی می‌آید: isn\'t it?'
+          },
+          {
+            id: 't1_s23_q09',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله را با تگ سؤالی منفی مرتب کنید:',
+            tokens: ['You', 'are', 'coming', 'to', 'class,', 'aren\'t', 'you?'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6],
+            distractors: ['are you'],
+            hint: 'برای فاعل You با فعل are، تگ منفی به‌صورت aren\'t you? ساخته می‌شود.'
+          }
+        ]
+      },
+
+      trunks1_s24: {
+        reading: {
+          title: 'A Year of Change',
+          paragraphs: [
+            'Last year was a big year for Parisa. She has lived in Shiraz since she was born, but in March she moved to Tehran, where she found a job at a travel agency. At first she was very nervous because she didn\'t know anybody. Her mother, who was worried, told her that she should call every day.',
+            'Her office is much bigger than her old school, and her new colleagues are friendlier than she expected. They are going to open a new branch next year, and Parisa will probably become its manager. "If I work hard, I will get a promotion," she says.',
+            'She has already learned a lot. Her English, which used to be weak, has improved, and she can now speak with foreign customers without any problem. "I wouldn\'t have this job if I hadn\'t studied English," she told me. "I\'ve never been so happy, and I enjoy learning new things every day."'
+          ]
+        },
+        questions: [
+          {
+            id: 't1_s24_q01',
+            category: 'reading',
+            type: 'mcq',
+            prompt: 'Parisa moved to Tehran in March.',
+            options: ['True', 'False', 'Not Given'],
+            correctIndex: 0,
+            hint: 'پاراگراف اول: in March she moved to Tehran.'
+          },
+          {
+            id: 't1_s24_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'She ________ her homework yet.',
+            options: ['hasn\'t finished', 'didn\'t finish', 'doesn\'t finish', 'isn\'t finishing'],
+            correctIndex: 0,
+            hint: 'وجود قید yet در پایان جمله، نشان‌دهنده حال کامل منفی است.'
+          },
+          {
+            id: 't1_s24_q03',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'I have lived in Shiraz ________ ten years.',
+            options: ['since', 'for', 'ago', 'during'],
+            correctIndex: 1,
+            hint: 'برای مدت زمان (ten years) از for استفاده می‌شود.'
+          },
+          {
+            id: 't1_s24_q04',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'Could you tell me ________?',
+            options: ['where is the station', 'where the station is', 'where does the station', 'the station where is'],
+            correctIndex: 1,
+            hint: 'ترتیب کلمات در سؤال غیرمستقیم: فاعل + فعل.'
+          },
+          {
+            id: 't1_s24_q05',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله را با تگ سؤالی مناسب بچینید:',
+            tokens: ['It\'s', 'a', 'nice', 'day,', 'isn\'t', 'it?'],
+            correctOrder: [0, 1, 2, 3, 4, 5],
+            distractors: ['is'],
+            hint: 'جمله مثبت است (It\'s)، پس تگ منفی می‌آید: isn\'t it?'
+          },
+          {
+            id: 't1_s24_q06',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'If I work hard this year, I ________ a promotion.',
+            options: ['will get', 'got', 'would get', 'have gotten'],
+            correctIndex: 0,
+            hint: 'شرطی نوع اول: If + حال ساده (work)، + will + مصدر ساده (will get).'
+          },
+          {
+            id: 't1_s24_q07',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'Her English, ________ used to be weak, has improved a lot.',
+            options: ['which', 'who', 'where', 'what'],
+            correctIndex: 0,
+            hint: 'در جمله موصولی توضیحی برای غیرانسان (Her English) از which استفاده می‌شود.'
+          }
+        ]
+      },
+
+      trunks2_s01: {
+        reading: {
+          title: 'A Career Change at Fifty',
+          paragraphs: [
+            'When Karim turned fifty, he was working as a civil engineer for a large construction company. He earned a good salary and had a comfortable life, but he felt exhausted every morning. One rainy Monday, while he was driving to work, he suddenly realized that he did not want to do the same job for another fifteen years.',
+            'That evening he told his wife about his doubts. She was cooking dinner and listening carefully. "What would you do instead?" she asked. Karim hesitated for a moment, then answered with a smile: "I have always wanted to open a bakery." His wife was not surprised. She knew that he baked bread every weekend and that all the neighbors were crazy about it.',
+            'It took him six months to prepare. He attended evening courses, borrowed money from a bank and rented a tiny shop near the bus station. At first, almost nobody came in. Karim was standing behind the counter, wondering if he had made a terrible mistake, when an old man walked in and ordered three loaves. The following week, the old man returned with his whole family. Gradually the word spread, and by spring the shop was always full.',
+            'Today Karim employs five people and sells more than two hundred loaves a day. He admits that the first year was exhausting and that he worked longer hours than ever before. Nevertheless, he has no regrets. "I used to measure bridges," he jokes. "Now I measure flour. But while I was building bridges, I was only building other people\'s dreams. At last I am building my own."'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s01_q01',
+            category: 'reading',
+            type: 'mcq',
+            prompt: 'Karim realized he wanted a change while he was driving to work.',
+            options: ['True', 'False', 'Not Given'],
+            correctIndex: 0,
+            hint: 'پاراگراف اول: while he was driving to work, he suddenly realized...'
+          },
+          {
+            id: 't2_s01_q02',
+            category: 'reading',
+            type: 'mcq',
+            prompt: 'The shop was full from the very first day.',
+            options: ['True', 'False', 'Not Given'],
+            correctIndex: 1,
+            hint: 'پاراگراف سوم: At first, almost nobody came in.'
+          },
+          {
+            id: 't2_s01_q03',
+            category: 'vocabulary',
+            type: 'mcq',
+            prompt: 'Karim ________ for a moment before answering his wife\'s question.',
+            options: ['hesitated', 'employed', 'regretted', 'spread'],
+            correctIndex: 0,
+            hint: 'hesitate = تردید کردن یا مکث کردن به دلیل شک.'
+          },
+          {
+            id: 't2_s01_q04',
+            category: 'vocabulary',
+            type: 'mcq',
+            prompt: '________ the word spread, and by spring the shop was always full.',
+            options: ['Gradually', 'Suddenly', 'Rarely', 'Never'],
+            correctIndex: 0,
+            hint: 'gradually = به تدریج و گام‌به‌گام.'
+          },
+          {
+            id: 't2_s01_q05',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'While I ________ to work, I saw an accident.',
+            options: ['drove', 'was driving', 'had driven', 'drive'],
+            correctIndex: 1,
+            hint: 'کنار while معمولاً برای کار در حال انجام از گذشته استمراری (was driving) استفاده می‌شود.'
+          },
+          {
+            id: 't2_s01_q06',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'He realized that he ________ his keys at home.',
+            options: ['left', 'had left', 'was leaving', 'leaves'],
+            correctIndex: 1,
+            hint: 'جا گذاشتن کلیدها قبل از لحظه «پی بردن» اتفاق افتاده است: گذشته کامل (had left).'
+          },
+          {
+            id: 't2_s01_q07',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'کلمات را طوری بچینید که کار در حال انجام و رویداد میانی مشخص شوند:',
+            tokens: ['While', 'I', 'was', 'running', 'back,', 'I', 'met', 'an', 'old', 'friend.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+            distractors: ['was meeting'],
+            hint: 'While + past continuous (was running), + past simple (met).'
+          },
+          {
+            id: 't2_s01_q08',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'Yesterday morning, I ________ the answer before the teacher asked.',
+            options: ['knew', 'was knowing', 'had been knowing', 'am knowing'],
+            correctIndex: 0,
+            hint: 'فعل know فعل حالتی است و معمولاً در زمان‌های استمراری (was knowing) به کار نمی‌رود.'
+          },
+          {
+            id: 't2_s01_q09',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'We ________ for an hour before we finally noticed the time.',
+            options: ['had been talking', 'talk', 'are talking', 'have talk'],
+            correctIndex: 0,
+            hint: 'تداوم صحبت کردن پیش از یک نقطه گذشته همراه با مدت زمان: had been talking.'
+          }
+        ]
+      },
+
+      trunks2_s02: {
+        reading: {
+          title: 'The Jar in the Field',
+          paragraphs: [
+            'On a cold morning in October, a farmer named Reza had been plowing his field near Shiraz for almost three hours when the plow suddenly hit something hard. He stopped the tractor, climbed down and began to dig with his hands. Under a layer of dry earth, he found the neck of an old clay jar.',
+            'By the time the archaeologists arrived, the news had already spread through the village. Dozens of curious neighbors had gathered around the field, and a reporter had been waiting for an hour. Dr. Farhadi, the leader of the team, was amazed. She and her colleagues had been searching for an ancient settlement in that area for ten years, but they had found nothing.',
+            'After they had examined the coins carefully, the experts estimated that they were about one thousand years old. "I had been working on that field for twenty years," Reza said later.'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s02_q01',
+            category: 'reading',
+            type: 'mcq',
+            prompt: 'Dr. Farhadi\'s team had been searching for ten years.',
+            options: ['True', 'False', 'Not Given'],
+            correctIndex: 0,
+            hint: 'پاراگراف دوم: She and her colleagues had been searching for an ancient settlement... for ten years.'
+          },
+          {
+            id: 't2_s02_q02',
+            category: 'vocabulary',
+            type: 'mcq',
+            prompt: 'The ________ arrived and began digging carefully around the old jar.',
+            options: ['archaeologists', 'merchants', 'neighbors', 'reporters'],
+            correctIndex: 0,
+            hint: 'archaeologist = باستان‌شناس.'
+          },
+          {
+            id: 't2_s02_q03',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'By the time we arrived at the cinema, the film ________.',
+            options: ['started', 'had started', 'was starting', 'starts'],
+            correctIndex: 1,
+            hint: 'شروع فیلم قبل از رسیدن ما اتفاق افتاده است: had started.'
+          },
+          {
+            id: 't2_s02_q04',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'His eyes were red because he ________ for an hour.',
+            options: ['had been crying', 'cried', 'is crying', 'has cried'],
+            correctIndex: 0,
+            hint: 'تأکید بر تداوم فعالیت تا یک نقطه گذشته همراه با مدت زمان: had been crying.'
+          },
+          {
+            id: 't2_s02_q05',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'کلمات را برای ساخت جمله با گذشته کامل استمراری مرتب کنید:',
+            tokens: ['We', 'had', 'been', 'waiting', 'for', 'an', 'hour', 'when', 'the', 'bus', 'came.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            distractors: ['have'],
+            hint: 'had been + V-ing برای مدت انتظار تا لحظه رسیدن اتوبوس.'
+          },
+          {
+            id: 't2_s02_q06',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'I couldn\'t open the door because I ________ my key at home.',
+            options: ['had lost', 'lose', 'am losing', 'was lose'],
+            correctIndex: 0,
+            hint: 'گم کردن کلید پیش از تلاش برای باز کردن در رخ داده است: had lost.'
+          },
+          {
+            id: 't2_s02_q07',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله را با گذشته کامل مرتب کنید:',
+            tokens: ['Reza', 'had', 'never', 'seen', 'anything', 'like', 'it', 'before.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7],
+            distractors: ['has'],
+            hint: 'گذشته کامل: had + never + past participle (seen).'
+          }
+        ]
+      },
+
+      trunks2_s03: {
+        reading: {
+          title: 'Culture Shock: Eight Months in Toronto',
+          paragraphs: [
+            'I\'ve been living in Toronto for eight months now, and I think I can finally describe what people call culture shock.',
+            'I\'ve been struggling with my accent, and I\'ve had many misunderstandings with my classmates. I haven\'t been sleeping well since November.',
+            'Slowly, things have improved. I\'ve joined a volunteer group, and I\'ve made three close friends. I\'ve been practicing English with my neighbor every evening.'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s03_q01',
+            category: 'reading',
+            type: 'mcq',
+            prompt: 'The writer has made three close friends in Toronto.',
+            options: ['True', 'False', 'Not Given'],
+            correctIndex: 0,
+            hint: 'پاراگراف سوم: I\'ve made three close friends.'
+          },
+          {
+            id: 't2_s03_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'I ________ three books this month and I am starting the fourth one.',
+            options: ['have read', 'have been reading', 'read', 'was read'],
+            correctIndex: 0,
+            hint: 'وقتی روی تعداد تمام‌شده (three books) تأکید داریم، از حال کامل ساده (have read) استفاده می‌کنیم.'
+          },
+          {
+            id: 't2_s03_q03',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'She is completely out of breath because she ________.',
+            options: ['has been running', 'has run', 'runs', 'is run'],
+            correctIndex: 0,
+            hint: 'توضیح وضعیت فعلی (نفس‌نفس زدن) با فعالیت در حال انجام اخیر: has been running.'
+          },
+          {
+            id: 't2_s03_q04',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'We ________ each other for more than ten years.',
+            options: ['have known', 'have been knowing', 'know', 'knew'],
+            correctIndex: 0,
+            hint: 'فعل حالتی know در شکل استمراری (have been knowing) به کار نمی‌رود؛ have known درست است.'
+          },
+          {
+            id: 't2_s03_q05',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله را با حال کامل استمراری مرتب کنید:',
+            tokens: ['I\'ve', 'been', 'living', 'here', 'for', 'eight', 'months.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6],
+            distractors: ['lived'],
+            hint: 'تداوم زندگی تا زمان حال همراه با for eight months: \'ve been living.'
+          }
+        ]
+      },
+
+      trunks2_s04: {
+        reading: {
+          title: 'Growing Up in a Changing World',
+          paragraphs: [
+            'Every evening the whole family would sit around a lantern and listen to stories. They used to walk three kilometers to school, and they never used to complain. "We had to make our own entertainment," she says. "We would play outside until it was dark, and we\'d sing while we were working."',
+            'I\'m used to getting any information in seconds, and I get impatient when the internet is slow. My grandmother couldn\'t get used to it at first. "The more I looked at your phone, the more confused I felt," she laughs.',
+            '"The older I get," she says, "the more I understand that every generation has to cope with its own changes."'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s04_q01',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'When I was a child, I ________ play outside with my cousins every evening.',
+            options: ['would', 'am used to', 'get used to', 'will'],
+            correctIndex: 0,
+            hint: 'برای عادت تکراری در گذشته می‌توان از would + مصدر ساده استفاده کرد.'
+          },
+          {
+            id: 't2_s04_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'We ________ have a dog when I was young, before he passed away.',
+            options: ['used to', 'would', 'are used to', 'getting used to'],
+            correctIndex: 0,
+            hint: 'برای وضعیت یا مالکیت در گذشته (نه عادت تکراری با فعل حرکتی) از used to استفاده می‌شود.'
+          },
+          {
+            id: 't2_s04_q03',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'It took me two months to ________ living in a big city.',
+            options: ['get used to', 'used to', 'would', 'use to'],
+            correctIndex: 0,
+            hint: 'get used to + V-ing یعنی به تدریج به وضعیتی عادت کردن.'
+          },
+          {
+            id: 't2_s04_q04',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'عبارت تفضیلی دوتایی (The more..., the more...) را مرتب کنید:',
+            tokens: ['The', 'harder', 'you', 'practice,', 'the', 'better', 'you', 'get.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7],
+            distractors: ['most'],
+            hint: 'الگو: The + صفت تفضیلی + فاعل + فعل، the + صفت تفضیلی + فاعل + فعل.'
+          },
+          {
+            id: 't2_s04_q05',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'The ________ we leave in the morning, the less traffic we will face.',
+            options: ['earlier', 'earliest', 'early', 'more early'],
+            correctIndex: 0,
+            hint: 'در ساختار تفضیلی دوتایی از شکل مقایسه ای (earlier) استفاده می‌شود.'
+          },
+          {
+            id: 't2_s04_q06',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله را با be used to مرتب کنید:',
+            tokens: ['I\'m', 'used', 'to', 'getting', 'up', 'early', 'now.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6],
+            distractors: ['get'],
+            hint: 'be used to + V-ing یعنی عادت داشتن به انجام کاری در زمان حال.'
+          }
+        ]
+      },
+
+      trunks2_s05: {
+        reading: {
+          title: 'Language Learning and the Brain',
+          paragraphs: [
+            'Adults may have a slower start, but they often make faster progress because they can use grammar rules and learning strategies.',
+            'Every time you look up a new word or figure out a rule, you create new connections in your brain. You\'ll come across words that you can\'t remember, and you may feel that you can\'t keep up with native speakers.',
+            'Brush up on your grammar regularly, but don\'t put off speaking. If you carry on every day, even for fifteen minutes, your pronunciation and fluency will improve.'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s05_q01',
+            category: 'vocabulary',
+            type: 'mcq',
+            prompt: 'If you don\'t know the meaning of a word, ________ in a dictionary.',
+            options: ['look it up', 'put it off', 'give it up', 'come across it'],
+            correctIndex: 0,
+            hint: 'look up = جستجو کردن (مثلاً در فرهنگ لغت)؛ ضمیر مفعولی it وسط می‌آید.'
+          },
+          {
+            id: 't2_s05_q02',
+            category: 'vocabulary',
+            type: 'mcq',
+            prompt: 'Don\'t ________ practicing speaking; start today.',
+            options: ['put off', 'pick up', 'carry on', 'turn out'],
+            correctIndex: 0,
+            hint: 'put off = به تعویق انداختن.'
+          },
+          {
+            id: 't2_s05_q03',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'Her ________ in speaking English over the past year was remarkable.',
+            options: ['improvement', 'improve', 'improved', 'improves'],
+            correctIndex: 0,
+            hint: 'بعد از صفت ملکی Her به اسم نیاز داریم: improvement.'
+          },
+          {
+            id: 't2_s05_q04',
+            category: 'scrambled',
+            instruction: 'کلمات را برای ساخت جمله با فعل دوکلمه‌ای مرتب کنید:',
+            tokens: ['Don\'t', 'give', 'up', 'now;', 'you', 'are', 'almost', 'there.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7],
+            distractors: ['put'],
+            hint: 'give up = ناامید شدن و دست کشیدن.'
+          },
+          {
+            id: 't2_s05_q05',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'It is ________ to finish that entire novel in just one hour.',
+            options: ['impossible', 'possible', 'possibly', 'impossibly'],
+            correctIndex: 0,
+            hint: 'با پیشوند im- صفت متضاد possible ساخته می‌شود: impossible.'
+          },
+          {
+            id: 't2_s05_q06',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله را با فعل دوکلمه‌ای figure out مرتب کنید:',
+            tokens: ['I', 'couldn\'t', 'figure', 'out', 'how', 'to', 'solve', 'it.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7],
+            distractors: ['picked'],
+            hint: 'figure out = پیدا کردن راه حل یا فهمیدن موضوع.'
+          }
+        ]
+      },
+
+      trunks2_s07: {
+        reading: {
+          title: 'The Workplace of 2050',
+          paragraphs: [
+            'Experts predict that by 2050 most office workers will be working remotely at least three days a week.',
+            'At nine in the morning, while you are having breakfast, your virtual assistant will be sorting your emails and organizing your schedule.',
+            '"This time next week I\'ll be hiking in the mountains instead of sitting in traffic," laughs one freelancer.'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s07_q01',
+            category: 'reading',
+            type: 'mcq',
+            prompt: 'Experts predict most office workers will work remotely in 2050.',
+            options: ['True', 'False', 'Not Given'],
+            correctIndex: 0,
+            hint: 'پاراگراف اول: most office workers will be working remotely at least three days a week.'
+          },
+          {
+            id: 't2_s07_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'This time tomorrow I ________ on the beach in southern Iran.',
+            options: ['will be lying', 'will lie', 'am lying', 'was lying'],
+            correctIndex: 0,
+            hint: 'برای کار در حال انجام در یک لحظه مشخص آینده از آینده استمراری (will be + V-ing) استفاده می‌شود.'
+          },
+          {
+            id: 't2_s07_q03',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'Don\'t call me at six p.m. because I ________ dinner then.',
+            options: ['will be having', 'have', 'had', 'am have'],
+            correctIndex: 0,
+            hint: 'در ساعت ۶ عصر فردا در حال خوردن شام خواهم بود: will be having.'
+          },
+          {
+            id: 't2_s07_q04',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله آینده استمراری را مرتب کنید:',
+            tokens: ['At', 'nine', 'a.m.,', 'she', 'will', 'be', 'working', 'remotely.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7],
+            distractors: ['work'],
+            hint: 'آینده استمراری: will be + V-ing.'
+          }
+        ]
+      },
+
+      trunks2_s08: {
+        reading: {
+          title: 'Where Will I Be in Ten Years?',
+          paragraphs: [
+            'By the time I\'m twenty-eight, I will have graduated from university and I will have found a stable job in my field.',
+            'As soon as I get my diploma, I\'m going to apply for a scholarship abroad. Once I have saved enough money, I will move to Germany.',
+            'Until I finish my exams in June, I won\'t be going out much.'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s08_q01',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'By next June, I ________ my first university degree.',
+            options: ['will have finished', 'will finish', 'finish', 'am finishing'],
+            correctIndex: 0,
+            hint: 'عبارت By + زمان آینده معمولاً همراه با آینده کامل (will have + p.p.) می‌آید.'
+          },
+          {
+            id: 't2_s08_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'I will call you as soon as I ________ home tonight.',
+            options: ['get', 'will get', 'got', 'am getting'],
+            correctIndex: 0,
+            hint: 'بعد از کلمات زمانی مثل as soon as, when, until برای آینده از زمان حال (get) استفاده می‌شود، نه will.'
+          },
+          {
+            id: 't2_s08_q03',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'I won\'t leave the office until she ________ the report.',
+            options: ['finishes', 'will finish', 'finished', 'is finish'],
+            correctIndex: 0,
+            hint: 'در جمله زمانی بعد از until برای آینده از حال ساده (finishes) استفاده می‌شود.'
+          },
+          {
+            id: 't2_s08_q04',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله آینده کامل را مرتب کنید:',
+            tokens: ['By', '2030,', 'she', 'will', 'have', 'graduated', 'from', 'college.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7],
+            distractors: ['graduate'],
+            hint: 'آینده کامل: will have + past participle (graduated).'
+          }
+        ]
+      },
+
+      trunks2_s09: {
+        reading: {
+          title: 'Risk and Reward',
+          paragraphs: [
+            'If you invest your savings in a new business, you take a risk. If prices go up, people buy less.',
+            '"I\'ll keep my job for another year, provided that the shop makes some profit," she explains. "Even if I have a great idea, I always make a back-up plan, otherwise I could go bankrupt."',
+            '"Unless the economy improves, I won\'t take any chances." He buys insurance in case something goes wrong.'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s09_q01',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'If you heat ice, it ________ into water.',
+            options: ['melts', 'would melt', 'had melted', 'melting'],
+            correctIndex: 0,
+            hint: 'شرطی صفر برای حقیقت علمی/عمومی: If + حال ساده، + حال ساده (melts).'
+          },
+          {
+            id: 't2_s09_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: '________ you hurry up, you will miss the train.',
+            options: ['Unless', 'If', 'In case', 'Provided'],
+            correctIndex: 0,
+            hint: 'Unless یعنی «مگر اینکه» (معادل if...not) و بعد از آن جمله مثبت می‌آید.'
+          },
+          {
+            id: 't2_s09_q03',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'Take an umbrella ________ it rains later.',
+            options: ['in case', 'unless', 'otherwise', 'whereas'],
+            correctIndex: 0,
+            hint: 'in case یعنی «به احتیاط اینکه شاید...» (برداشتن چتر به خاطر احتمال بارش).'
+          },
+          {
+            id: 't2_s09_q04',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله را با otherwise مرتب کنید:',
+            tokens: ['Save', 'some', 'money,', 'otherwise', 'you', 'may', 'face', 'trouble.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7],
+            distractors: ['unless'],
+            hint: 'otherwise یعنی «در غیر این صورت».'
+          }
+        ]
+      },
+
+      trunks2_s10: {
+        reading: {
+          title: 'If I Could Change One Thing',
+          paragraphs: [
+            '"If I had more time, I would learn to paint," she said. "I wish I didn\'t spend two hours a day in traffic. It\'s time the city built better public transport. I would rather live in a small town."',
+            '"I wish my neighbors would stop making so much noise at night," he complained. "If I won a lot of money, I wouldn\'t escape to a big city."',
+            '"If only I were nineteen again! I would do everything differently."'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s10_q01',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'If I ________ rich, I would travel around the world.',
+            options: ['were', 'am', 'will be', 'be'],
+            correctIndex: 0,
+            hint: 'در شرطی نوع دوم (وضعیت فرضی در زمان حال) از گذشته ساده / were استفاده می‌شود.'
+          },
+          {
+            id: 't2_s10_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'I wish he ________ talking so loudly during the meeting.',
+            options: ['would stop', 'stops', 'will stop', 'is stop'],
+            correctIndex: 0,
+            hint: 'برای گلایه یا آرزوی تغییر رفتار آزاردهنده دیگران از wish + would + V1 استفاده می‌شود.'
+          },
+          {
+            id: 't2_s10_q03',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'I\'d rather ________ at home tonight than go out.',
+            options: ['stay', 'to stay', 'staying', 'stayed'],
+            correctIndex: 0,
+            hint: 'بعد از would rather بدون تغییر فاعل، شکل ساده فعل (stay) می‌آید.'
+          },
+          {
+            id: 't2_s10_q04',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله را با It\'s time مرتب کنید:',
+            tokens: ['It\'s', 'time', 'we', 'went', 'home', 'now.'],
+            correctOrder: [0, 1, 2, 3, 4, 5],
+            distractors: ['go'],
+            hint: 'بعد از It\'s time + فاعل برای بیان نیاز به انجام کاری در حال حاضر، گذشته ساده (went) می‌آید.'
+          }
+        ]
+      },
+
+      trunks2_s11: {
+        reading: {
+          title: 'Turning Points: What If?',
+          paragraphs: [
+            '"If I hadn\'t missed my train that morning, I wouldn\'t have met my husband," she smiled. "If I had known she was ill, I would have visited her."',
+            '"I wish I hadn\'t spent all my savings," Babak admits. "If I had listened to my friends, I wouldn\'t be in debt now. I shouldn\'t have trusted my partner, though."',
+            '"If I had accepted it, I would be studying there now. In hindsight, I could have talked to my parents more calmly. I needn\'t have decided on an impulse."'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s11_q01',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'If I ________ harder for the exam, I would have passed.',
+            options: ['studied', 'had studied', 'would study', 'have studied'],
+            correctIndex: 1,
+            hint: 'شرطی نوع سوم (گذشته غیرواقعی): If + past perfect (had studied), would have + p.p.'
+          },
+          {
+            id: 't2_s11_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'If she had taken that job last year, she ________ in Canada now.',
+            options: ['would live', 'would have lived', 'lives', 'will live'],
+            correctIndex: 0,
+            hint: 'شرطی مختلط (شرط گذشته → نتیجه حال): If + had + p.p., would + V1 (would live).'
+          },
+          {
+            id: 't2_s11_q03',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'You ________ call me so early; I was already awake.',
+            options: ['needn\'t have', 'must have', 'would have', 'had to'],
+            correctIndex: 0,
+            hint: 'needn\'t have + p.p. یعنی کاری انجام شد که نیازی به آن نبود.'
+          },
+          {
+            id: 't2_s11_q04',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله شرطی نوع سوم را مرتب کنید:',
+            tokens: ['If', 'I', 'had', 'known', 'the', 'truth,', 'I', 'would', 'have', 'helped', 'you.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+            distractors: ['will'],
+            hint: 'If + had + p.p.، + would have + p.p.'
+          },
+          {
+            id: 't2_s11_q05',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'I wish I ________ so much money on unnecessary things last year.',
+            options: ['hadn\'t spent', 'didn\'t spend', 'wouldn\'t spend', 'don\'t spend'],
+            correctIndex: 0,
+            hint: 'برای حسرت نسبت به گذشته از wish + past perfect (hadn\'t spent) استفاده می‌شود.'
+          },
+          {
+            id: 't2_s11_q06',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله انتقاد/افسوس با should have را مرتب کنید:',
+            tokens: ['You', 'should', 'have', 'told', 'me', 'earlier.'],
+            correctOrder: [0, 1, 2, 3, 4, 5],
+            distractors: ['tell'],
+            hint: 'should have + p.p. یعنی کاری که در گذشته باید انجام می‌شد اما نشد.'
+          }
+        ]
+      },
+
+      trunks2_s13: {
+        reading: {
+          title: 'From Bean to Bar: How Chocolate Is Made',
+          paragraphs: [
+            'Most of the world\'s cocoa is produced in West Africa and exported to factories all over the world.',
+            'First, the cocoa pods are harvested by hand. The beans inside them are removed and left to ferment for about a week. After that, they are dried in the sun and then shipped to chocolate makers. In the factory, the beans are roasted, and then they are ground into a thick paste.',
+            'At this moment, thousands of tons are being produced in factories across Europe. Experts believe that cocoa will be grown in more countries.'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s13_q01',
+            category: 'reading',
+            type: 'mcq',
+            prompt: 'The cocoa pods are harvested by machine.',
+            options: ['True', 'False', 'Not Given'],
+            correctIndex: 1,
+            hint: 'پاراگراف دوم: First, the cocoa pods are harvested by hand.'
+          },
+          {
+            id: 't2_s13_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'The first chocolate bar ________ in Britain in the nineteenth century.',
+            options: ['made', 'was made', 'has made', 'is made'],
+            correctIndex: 1,
+            hint: 'گذشته ساده مجهول: was / were + past participle (was made).'
+          },
+          {
+            id: 't2_s13_q03',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'The coffee beans ________ in warm tropical regions.',
+            options: ['are grown', 'grow', 'growing', 'were grow'],
+            correctIndex: 0,
+            hint: 'حال ساده مجهول برای حقیقت عمومی: are + p.p. (are grown).'
+          },
+          {
+            id: 't2_s13_q04',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله مجهول حال کامل را مرتب کنید:',
+            tokens: ['The', 'flight', 'has', 'been', 'cancelled', 'due', 'to', 'weather.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7],
+            distractors: ['is'],
+            hint: 'حال کامل مجهول: has / have + been + past participle.'
+          },
+          {
+            id: 't2_s13_q05',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'Right now, a fresh cake ________ in the kitchen.',
+            options: ['is being baked', 'is baking', 'baked', 'was bake'],
+            correctIndex: 0,
+            hint: 'حال استمراری مجهول: am / is / are + being + past participle.'
+          },
+          {
+            id: 't2_s13_q06',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'The final report must ________ by Friday afternoon.',
+            options: ['be finished', 'finish', 'finishing', 'been finish'],
+            correctIndex: 0,
+            hint: 'مجهول با فعل کمکی modal: modal + be + past participle (be finished).'
+          }
+        ]
+      },
+
+      trunks2_s14: {
+        reading: {
+          title: 'News and Fake News',
+          paragraphs: [
+            'Researchers are thought to have found that false stories spread faster and wider than true ones, and it is believed that millions of misleading posts are shared every day.',
+            'Last year, a journalist had her account hacked, and a false message was sent in her name. She got her phone checked by experts and had the post removed.',
+            'Experts are said to be working on new tools that will help us tell the difference automatically.'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s14_q01',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'People say that he is a very successful entrepreneur. → He is ________ a successful entrepreneur.',
+            options: ['said to be', 'said being', 'say to be', 'said that is'],
+            correctIndex: 0,
+            hint: 'الگوی مجهول گزارشی با فاعل: Subject + is said + to + V1.'
+          },
+          {
+            id: 't2_s14_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'I\'m going to ________ my car repaired by a trusted mechanic tomorrow.',
+            options: ['get', 'make', 'do', 'let'],
+            correctIndex: 0,
+            hint: 'ساختار Causative برای انجام شدن کار توسط دیگران: get / have + object + p.p.'
+          },
+          {
+            id: 't2_s14_q03',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله را با ساختار Causative مرتب کنید:',
+            tokens: ['She', 'had', 'her', 'hair', 'cut', 'yesterday.'],
+            correctOrder: [0, 1, 2, 3, 4, 5],
+            distractors: ['cutting'],
+            hint: 'had + مفعول (her hair) + اسم مفعول (cut).'
+          },
+          {
+            id: 't2_s14_q04',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: '________ that millions of misleading posts are shared every day.',
+            options: ['It is believed', 'It believes', 'It believing', 'Is believed'],
+            correctIndex: 0,
+            hint: 'الگوی اول مجهول گزارشی: It is + believed/said/thought + that + جمله.'
+          },
+          {
+            id: 't2_s14_q05',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله مجهول گزارشی با مصدر را مرتب کنید:',
+            tokens: ['Experts', 'are', 'said', 'to', 'be', 'working', 'on', 'it.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7],
+            distractors: ['say'],
+            hint: 'فاعل + are said + to be + V-ing برای کار در حال انجام.'
+          }
+        ]
+      },
+
+      trunks2_s15: {
+        reading: {
+          title: 'An Interview with an Astronaut',
+          paragraphs: [
+            '"I have been training for twelve years," she said. "Before every launch, I was always nervous, but the moment the engines started, I felt calm."',
+            '"We are conducting experiments on plants, and we will send the results to scientists next week. I am going to retire after one more mission."',
+            'Commander Keller told us that she had been training for twelve years and that she would send the results the following week.'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s15_q01',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: '"I am working on a new project," he said. → He said that he ________ on a new project.',
+            options: ['was working', 'is working', 'has worked', 'works'],
+            correctIndex: 0,
+            hint: 'حال استمراری (am working) در نقل قول غیرمستقیم گذشته به گذشته استمراری (was working) تغییر می‌کند.'
+          },
+          {
+            id: 't2_s15_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: '"We have finished the experiment," they told us. → They told us that they ________ the experiment.',
+            options: ['had finished', 'have finished', 'finished', 'were finishing'],
+            correctIndex: 0,
+            hint: 'حال کامل (have finished) در نقل قول غیرمستقیم گذشته به گذشته کامل (had finished) تغییر می‌کند.'
+          },
+          {
+            id: 't2_s15_q03',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله نقل قول غیرمستقیم با will را مرتب کنید:',
+            tokens: ['She', 'promised', 'that', 'she', 'would', 'call', 'me', 'the', 'next', 'day.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+            distractors: ['will'],
+            hint: 'will به would و tomorrow به the next day تغییر می‌کند.'
+          }
+        ]
+      },
+
+      trunks2_s16: {
+        reading: {
+          title: 'The Rumor at the Office',
+          paragraphs: [
+            'Daniel asked his colleague Sara whether she had heard the news. She wanted to know what he was talking about.',
+            'Maryam accused Daniel of inventing the story. He denied it and insisted that he had heard it from a reliable source. Then he suggested asking the manager directly.',
+            'Mr. Rahimi told them not to panic, reassured the staff, and advised everybody to ignore the rumors.'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s16_q01',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: '"Where do you live?" she asked me. → She asked me where ________.',
+            options: ['I lived', 'did I live', 'do I live', 'live I'],
+            correctIndex: 0,
+            hint: 'در سؤال غیرمستقیم ترتیب کلمات خبری است (فاعل + فعل) و do/did حذف می‌شود.'
+          },
+          {
+            id: 't2_s16_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: '"Don\'t be late for the meeting," the teacher told us. → The teacher told us ________ late.',
+            options: ['not to be', 'to not be', 'don\'t be', 'not be'],
+            correctIndex: 0,
+            hint: 'برای دستور منفی در نقل قول غیرمستقیم از not to + مصدر ساده استفاده می‌شود.'
+          },
+          {
+            id: 't2_s16_q03',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله را با فعل گزارشی accuse مرتب کنید:',
+            tokens: ['Maryam', 'accused', 'Daniel', 'of', 'inventing', 'the', 'story.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6],
+            distractors: ['for'],
+            hint: 'الگو: accuse + شخص + of + V-ing.'
+          }
+        ]
+      },
+
+      trunks2_s17: {
+        reading: {
+          title: 'Who Took the Violin?',
+          paragraphs: [
+            '"The door wasn\'t broken," he noted, "so the thief must have had a key. It can\'t have been the journalist, because he doesn\'t work here."',
+            '"Then it might have been the cleaner," said the assistant. "She could have used the key during her cleaning."',
+            '"He might have been planning it for weeks," the assistant said. "He left a trace of rosin on the case, which suggested that a musician must have touched it."'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s17_q01',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'The door wasn\'t broken, so the thief ________ a key.',
+            options: ['must have had', 'can\'t have had', 'should have', 'mustn\'t have'],
+            correctIndex: 0,
+            hint: 'حدس قوی مثبت درباره گذشته: must have + past participle.'
+          },
+          {
+            id: 't2_s17_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'He was in another country at that time, so he ________ the violin.',
+            options: ['can\'t have stolen', 'must have stolen', 'might steal', 'should steal'],
+            correctIndex: 0,
+            hint: 'حدس قوی منفی درباره گذشته (غیرممکن بودن): can\'t have + p.p.'
+          },
+          {
+            id: 't2_s17_q03',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله حدس درباره گذشته را مرتب کنید:',
+            tokens: ['She', 'might', 'have', 'missed', 'the', 'morning', 'bus.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6],
+            distractors: ['mustn\'t'],
+            hint: 'احتمال در گذشته: might / may / could + have + p.p.'
+          },
+          {
+            id: 't2_s17_q04',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'The streets are wet this morning. It ________ during the night.',
+            options: ['must have rained', 'can\'t have rained', 'mustn\'t rain', 'might rain'],
+            correctIndex: 0,
+            hint: 'با توجه به خیس بودن خیابان‌ها، حدس قوی مثبت در گذشته: must have rained.'
+          },
+          {
+            id: 't2_s17_q05',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله حدس قوی منفی درباره گذشته را مرتب کنید:',
+            tokens: ['It', 'can\'t', 'have', 'been', 'the', 'journalist.'],
+            correctOrder: [0, 1, 2, 3, 4, 5],
+            distractors: ['mustn\'t'],
+            hint: 'حدس قوی منفی درباره گذشته: can\'t have + past participle (been).'
+          }
+        ]
+      },
+
+      trunks2_s19: {
+        reading: {
+          title: 'Cities of the Future',
+          paragraphs: [
+            'This is a challenge for urban planners, who must find ways to build homes, transport and jobs for millions of new residents.',
+            'In Amsterdam, where cycling is part of daily life, thousands of residents commute by bike every day. In Singapore, a city whose land is very limited, architects have designed vertical gardens on skyscrapers.',
+            'Critics, many of whom are worried about privacy, argue that cities should not collect so much information.'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s19_q01',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'Tehran, ________ is the capital of Iran, is a very large city.',
+            options: ['which', 'that', 'who', 'where'],
+            correctIndex: 0,
+            hint: 'در جمله موصولی توضیحی (بین دو کاما) برای غیرانسان از which استفاده می‌شود، نه that.'
+          },
+          {
+            id: 't2_s19_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'That is the city ________ I was born and grew up.',
+            options: ['where', 'which', 'who', 'whose'],
+            correctIndex: 0,
+            hint: 'برای مکان (وقتی در جمله موصولی نقش قید مکان دارد) از where استفاده می‌شود.'
+          },
+          {
+            id: 't2_s19_q03',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله موصولی با whose را مرتب کنید:',
+            tokens: ['I', 'met', 'a', 'writer', 'whose', 'books', 'are', 'famous.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7],
+            distractors: ['who'],
+            hint: 'whose برای نشان دادن مالکیت (کتاب‌های او = whose books) به کار می‌رود.'
+          },
+          {
+            id: 't2_s19_q04',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'The people ________ the new houses were built are moving in next month.',
+            options: ['for whom', 'for who', 'whom for', 'for that'],
+            correctIndex: 0,
+            hint: 'پس از حرف اضافه for برای انسان از whom استفاده می‌شود: for whom.'
+          },
+          {
+            id: 't2_s19_q05',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'The woman ________ lives next door is a doctor.',
+            options: ['who', 'which', 'where', 'whom'],
+            correctIndex: 0,
+            hint: 'برای فاعل انسان (The woman) از who یا that استفاده می‌شود.'
+          }
+        ]
+      },
+
+      trunks2_s20: {
+        reading: {
+          title: 'Wangari Maathai: The Woman Who Planted Millions of Trees',
+          paragraphs: [
+            'Born in a small village in Kenya in 1940, Wangari Maathai grew up in a farming family. Encouraged to study by her family, she won a scholarship to the United States. Having graduated in biology there, she returned to Kenya.',
+            'Working as a university professor, she noticed that women in rural areas were struggling. Having been warned to stop, she nevertheless continued her campaign.'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s20_q01',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: '________ in 1990, she is now thirty-four years old.',
+            options: ['Born', 'Being born', 'Bears', 'Having bore'],
+            correctIndex: 0,
+            hint: 'عبارت وصفی مجهول با اسم مفعول: Born in 1990...'
+          },
+          {
+            id: 't2_s20_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: '________ the instructions carefully, he started the machine.',
+            options: ['Having read', 'Read', 'Been read', 'Reads'],
+            correctIndex: 0,
+            hint: 'برای کاری که زودتر از کار دوم انجام شده است: Having + past participle.'
+          },
+          {
+            id: 't2_s20_q03',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'عبارت وصفی را به درستی مرتب کنید:',
+            tokens: ['Walking', 'in', 'the', 'park,', 'I', 'heard', 'a', 'strange', 'sound.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7, 8],
+            distractors: ['my phone'],
+            hint: 'فاعل عبارت وصفی (Walking) باید همان فاعل جمله اصلی (I) باشد.'
+          },
+          {
+            id: 't2_s20_q04',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: '________ the problem clearly, she founded the Green Belt Movement.',
+            options: ['Seeing', 'Seen', 'Having seen', 'See'],
+            correctIndex: 0,
+            hint: 'برای بیان دلیل یا عمل هم‌زمان با فاعل معلوم از V-ing (Seeing) استفاده می‌شود.'
+          },
+          {
+            id: 't2_s20_q05',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'عبارت وصفی مجهول را مرتب کنید:',
+            tokens: ['Encouraged', 'by', 'her', 'family,', 'she', 'won', 'a', 'scholarship.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7],
+            distractors: ['Encouraging'],
+            hint: 'عبارت وصفی با معنی مجهول با اسم مفعول (Encouraged) شروع می‌شود.'
+          }
+        ]
+      },
+
+      trunks2_s21: {
+        reading: {
+          title: 'Small Choices, Big Habits',
+          paragraphs: [
+            'To change a habit, you don\'t have to stop feeling stressed; you can try going for a short walk instead. Don\'t forget to choose a reward that makes you feel good.',
+            'I remember seeing how many hours I wasted on my phone, and I regret not noticing this earlier. I stopped checking my messages during meals, and I went on reading for fifteen minutes before bed every night.',
+            'It is no use blaming yourself when you fail. Discipline built through repetition is stronger.'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s21_q01',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'I remember ________ the front door before leaving; I checked it twice.',
+            options: ['locking', 'to lock', 'lock', 'locked'],
+            correctIndex: 0,
+            hint: 'remember + V-ing یعنی به یاد آوردن انجام شدن یک کار در گذشته.'
+          },
+          {
+            id: 't2_s21_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'Please remember ________ the door when you leave the house.',
+            options: ['to lock', 'locking', 'locked', 'lock'],
+            correctIndex: 0,
+            hint: 'remember + to + V1 یعنی فراموش نکردن انجام کاری که باید صورت بگیرد.'
+          },
+          {
+            id: 't2_s21_q03',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'It is no use ________ about something you cannot change.',
+            options: ['worrying', 'to worry', 'worry', 'worried'],
+            correctIndex: 0,
+            hint: 'بعد از عبارت It\'s no use از شکل V-ing استفاده می‌شود.'
+          },
+          {
+            id: 't2_s21_q04',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله را با فعل let مرتب کنید:',
+            tokens: ['The', 'teacher', 'let', 'us', 'leave', 'ten', 'minutes', 'early.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7],
+            distractors: ['to leave'],
+            hint: 'الگو: let + مفعول + شکل ساده فعل بدون to.'
+          },
+          {
+            id: 't2_s21_q05',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'I can\'t afford ________ a new car right now.',
+            options: ['to buy', 'buying', 'buy', 'bought'],
+            correctIndex: 0,
+            hint: 'بعد از afford از ساختار to + مصدر ساده (to buy) استفاده می‌شود.'
+          },
+          {
+            id: 't2_s21_q06',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'I regret ________ you that your application was not accepted.',
+            options: ['to inform', 'informing', 'inform', 'informed'],
+            correctIndex: 0,
+            hint: 'regret + to inform یعنی متأسفم که باید خبری را اطلاع دهم.'
+          }
+        ]
+      },
+
+      trunks2_s22: {
+        reading: {
+          title: 'Tourism: Blessing or Curse?',
+          paragraphs: [
+            'Although it creates jobs and brings money to local communities, it can also cause serious problems.',
+            'Visitors also learn about other cultures, and as a result, they often become more tolerant. Some beaches have been polluted due to the amount of waste left behind.',
+            'Despite the benefits, the jobs created are often seasonal, whereas the costs of managing tourism remain high all year round.'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s22_q01',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: '________ it was raining heavily, we went for a walk in the park.',
+            options: ['Although', 'Despite', 'In spite of', 'Due to'],
+            correctIndex: 0,
+            hint: 'Although همراه با جمله کامل (فاعل + فعل) می‌آید؛ despite و due to همراه با اسم/عبارت اسمی.'
+          },
+          {
+            id: 't2_s22_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: '________ the heavy rain, they decided to travel by car.',
+            options: ['Despite', 'Although', 'Even though', 'Because'],
+            correctIndex: 0,
+            hint: 'بعد از Despite عبارت اسمی (the heavy rain) می‌آید.'
+          },
+          {
+            id: 't2_s22_q03',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'It was ________ a cold day that we stayed indoors all afternoon.',
+            options: ['such', 'so', 'too', 'very'],
+            correctIndex: 0,
+            hint: 'قبل از ترکیب «صفت + اسم مفرد شمارش‌پذیر» (a cold day) از such استفاده می‌شود.'
+          },
+          {
+            id: 't2_s22_q04',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله تضاد با whereas را مرتب کنید:',
+            tokens: ['I', 'prefer', 'tea,', 'whereas', 'my', 'brother', 'prefers', 'coffee.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7],
+            distractors: ['despite'],
+            hint: 'whereas برای نشان دادن تضاد بین دو جمله/موقعیت به کار می‌رود.'
+          },
+          {
+            id: 't2_s22_q05',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'He arrived late for the meeting ________ the heavy traffic.',
+            options: ['due to', 'because', 'although', 'so'],
+            correctIndex: 0,
+            hint: 'due to همراه با عبارت اسمی (the heavy traffic) برای بیان دلیل به کار می‌رود.'
+          },
+          {
+            id: 't2_s22_q06',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'She worked very hard; ________, she passed the final exam with a high score.',
+            options: ['therefore', 'whereas', 'although', 'in case'],
+            correctIndex: 0,
+            hint: 'therefore برای بیان نتیجه بعد از نقطه یا نقطه‌ویرگول به کار می‌رود.'
+          }
+        ]
+      },
+
+      trunks2_s23: {
+        reading: {
+          title: 'Should Machines Make Decisions?',
+          paragraphs: [
+            'Never before in history have machines been able to make decisions as quickly as they do today. Not only do they work faster than humans, but they also never get tired.',
+            'Under no circumstances should a machine decide about a person\'s freedom or health without human supervision. Rarely do companies publish how their systems work.',
+            'No sooner had the story been published than the company withdrew the program. What we need is transparent rules and accountable companies.'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s23_q01',
+            category: 'reading',
+            type: 'mcq',
+            prompt: 'Some algorithms\' conclusions cannot be explained easily.',
+            options: ['True', 'False', 'Not Given'],
+            correctIndex: 0,
+            hint: 'پاراگراف دوم: What concerns me most is that nobody can explain how some algorithms reach their conclusions.'
+          },
+          {
+            id: 't2_s23_q02',
+            category: 'vocabulary',
+            type: 'mcq',
+            prompt: 'Companies must be ________ for the decisions made by their automated systems.',
+            options: ['accountable', 'biased', 'autonomous', 'transparent'],
+            correctIndex: 0,
+            hint: 'accountable = پاسخگو و مسئول در قبال عملکرد و تصمیم‌ها.'
+          },
+          {
+            id: 't2_s23_q03',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'Rarely ________ to the cinema on weekdays.',
+            options: ['do I go', 'I go', 'I do go', 'am I go'],
+            correctIndex: 0,
+            hint: 'پس از Rarely در ابتدای جمله، وارونگی رخ می‌دهد: Rarely + do/does/did + فاعل + مصدر ساده.'
+          },
+          {
+            id: 't2_s23_q04',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'No sooner had he arrived home ________ it started to rain.',
+            options: ['than', 'when', 'that', 'so'],
+            correctIndex: 0,
+            hint: 'جفت استاندارد با No sooner عبارت than است (و با Hardly عبارت when).'
+          },
+          {
+            id: 't2_s23_q05',
+            category: 'scrambled',
+            instruction: 'جمله را با ساختار وارونگی (Inversion) مرتب کنید:',
+            tokens: ['Never', 'have', 'I', 'seen', 'such', 'a', 'beautiful', 'place.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7],
+            distractors: ['did', 'saw'],
+            hint: 'Never + have + I + past participle.'
+          },
+          {
+            id: 't2_s23_q06',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله تأکیدی (What-cleft) را مرتب کنید:',
+            tokens: ['What', 'I', 'need', 'is', 'a', 'short', 'break.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6],
+            distractors: ['are'],
+            hint: 'الگو: What + فاعل + فعل + is + بخش مورد تأکید.'
+          },
+          {
+            id: 't2_s23_q07',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'Under no circumstances ________ decide about a person\'s freedom without human supervision.',
+            options: ['should a machine', 'a machine should', 'does a machine', 'a machine is'],
+            correctIndex: 0,
+            hint: 'بعد از Under no circumstances در ابتدای جمله، وارونگی انجام می‌شود: should + فاعل + مصدر.'
+          },
+          {
+            id: 't2_s23_q08',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'I ________ believe that technology can improve our lives when used wisely.',
+            options: ['do', 'am', 'have', 'was'],
+            correctIndex: 0,
+            hint: 'برای تأکید روی فعل اصلی در حال ساده مثبت از do/does + مصدر ساده (do believe) استفاده می‌شود.'
+          }
+        ]
+      },
+
+      trunks2_s24: {
+        reading: {
+          title: 'The Digital Detox Experiment',
+          paragraphs: [
+            'When Leila, a 29-year-old marketing manager, realized that she had been checking her phone more than two hundred times a day, she decided to try a "digital detox". Having read that constant notifications can lead to burnout, she told her friends that she would turn off her phone every evening for a month.',
+            '"If I had known how difficult it would be, I wouldn\'t have started," she admits. Her sister, whose advice she trusted, suggested reading a book instead of scrolling.',
+            'By the end of the month, Leila had changed completely. Leila now has her notifications limited by an app.'
+          ]
+        },
+        questions: [
+          {
+            id: 't2_s24_q01',
+            category: 'reading',
+            type: 'mcq',
+            prompt: 'The first week of the digital detox was easy for Leila.',
+            options: ['True', 'False', 'Not Given'],
+            correctIndex: 1,
+            hint: 'پاراگراف دوم: The first week was exhausting.'
+          },
+          {
+            id: 't2_s24_q02',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'While I ________ home from work, I saw an old friend.',
+            options: ['was walking', 'walked', 'had walked', 'walk'],
+            correctIndex: 0,
+            hint: 'کار در حال انجام در گذشته هنگام وقوع یک اتفاق کوتاه: was walking.'
+          },
+          {
+            id: 't2_s24_q03',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'By 2030, I ________ my university degree.',
+            options: ['will have finished', 'will finish', 'finish', 'am finishing'],
+            correctIndex: 0,
+            hint: 'آینده کامل (will have + p.p.) برای کاری که تا زمان مشخصی در آینده تمام شده است.'
+          },
+          {
+            id: 't2_s24_q04',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'She asked me where ________.',
+            options: ['I lived', 'did I live', 'do I live', 'live I'],
+            correctIndex: 0,
+            hint: 'در سؤال غیرمستقیم ترتیب کلمات خبری است: فاعل قبل از فعل (I lived).'
+          },
+          {
+            id: 't2_s24_q05',
+            category: 'grammar',
+            type: 'scrambled',
+            instruction: 'جمله را با شرطی معکوس مرتب کنید:',
+            tokens: ['Had', 'I', 'known,', 'I', 'would', 'have', 'told', 'you.'],
+            correctOrder: [0, 1, 2, 3, 4, 5, 6, 7],
+            distractors: ['If'],
+            hint: 'Had + فاعل + p.p. معادل رسمی If + فاعل + had + p.p. است.'
+          },
+          {
+            id: 't2_s24_q06',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'If I ________ you, I would accept that scholarship offer.',
+            options: ['were', 'am', 'will be', 'be'],
+            correctIndex: 0,
+            hint: 'در شرطی نوع دوم برای فرضیات حال از were استفاده می‌شود.'
+          },
+          {
+            id: 't2_s24_q07',
+            category: 'grammar',
+            type: 'mcq',
+            prompt: 'Never before ________ such a surprising result in this experiment.',
+            options: ['have I seen', 'I have seen', 'I saw', 'did I saw'],
+            correctIndex: 0,
+            hint: 'بعد از Never before در ابتدای جمله، فعل کمکی قبل از فاعل می‌آید: have I seen.'
+          }
+        ]
+      }
+    };
+
+    /* Builds starter MCQ & Scrambled questions for any session not yet expanded,
+       so every single session across Roots1, Roots2, Trunks1, and Trunks2 is
+       immediately playable and ready for adding more questions later. */
+    function buildStarterQuestions(levelId, sessionNumber, topic) {
+      const prefix = `${levelId}_s${String(sessionNumber).padStart(2, '0')}`;
+      return [
+        {
+          id: `${prefix}_q01`,
+          category: 'grammar',
+          type: 'mcq',
+          prompt: `تمرین چندگزینه‌ای پایه (${topic}) — گزینه درست را انتخاب کنید:`,
+          options: ['Option A (نمونه ۱)', 'Option B (نمونه ۲)', 'Option C (نمونه ۳)', 'Option D (نمونه ۴)'],
+          correctIndex: 0,
+          hint: `این سؤال نمونه اولیه جلسه ${sessionNumber} (${topic}) است و قابل توسعه با بانک سؤال کامل است.`
+        },
+        {
+          id: `${prefix}_q02`,
+          category: 'vocabulary',
+          type: 'mcq',
+          prompt: `تمرین واژگان جلسه ${sessionNumber} — معادل یا کاربرد مناسب را انتخاب کنید:`,
+          options: ['Choice 1', 'Choice 2', 'Choice 3', 'Choice 4'],
+          correctIndex: 1,
+          hint: 'به بافت جمله و نقش دستوری گزینه توجه کنید.'
+        },
+        {
+          id: `${prefix}_q03`,
+          category: 'grammar',
+          type: 'scrambled',
+          instruction: `کلمات را برای ساخت جمله مرتبط با «${topic}» مرتب کنید:`,
+          tokens: ['Practice', 'makes', 'every', 'lesson', 'clearer.'],
+          correctOrder: [0, 1, 2, 3, 4],
+          distractors: [],
+          hint: 'ترتیب ساده جمله انگلیسی: فاعل + فعل + مفعول/تکمیل‌کننده.'
+        },
+        {
+          id: `${prefix}_q04`,
+          category: 'grammar',
+          type: 'scrambled',
+          instruction: 'جمله را به ترتیب صحیح بچینید:',
+          tokens: ['We', 'check', 'answers', 'step', 'by', 'step.'],
+          correctOrder: [0, 1, 2, 3, 4, 5],
+          distractors: ['are'],
+          hint: 'فاعل (We) + فعل (check) + مفعول (answers) + قید حالت.'
+        }
+      ];
+    }
+
+    function getSessionData(levelId, sessionNumber) {
+      const key = `${levelId}_s${String(sessionNumber).padStart(2, '0')}`;
+      const levelObj = BALOOT_CURRICULUM.find(l => l.id === levelId);
+      const sessionMeta = levelObj?.sessions.find(s => s.number === sessionNumber) || {
+        number: sessionNumber,
+        topic: `جلسه ${sessionNumber}`
+      };
+
+      const custom = AUTHENTIC_SESSION_DATA[key];
+      if (custom) {
+        return {
+          sessionId: key,
+          levelId,
+          levelCode: levelObj?.code || '',
+          levelTitle: levelObj?.title || levelId,
+          sessionNumber,
+          topic: sessionMeta.topic,
+          reading: custom.reading || null,
+          questions: custom.questions
+        };
+      }
+
+      return {
+        sessionId: key,
+        levelId,
+        levelCode: levelObj?.code || '',
+        levelTitle: levelObj?.title || levelId,
+        sessionNumber,
+        topic: sessionMeta.topic,
+        reading: null,
+        questions: buildStarterQuestions(levelId, sessionNumber, sessionMeta.topic)
+      };
+    }
+
+    /* =========================================================================
+       3. PROGRESS COMPUTATION HELPERS
+    ========================================================================= */
+    function getSessionProgressSummary(sessionData) {
+      const total = sessionData.questions.length;
+      let answered = 0;
+      let correct = 0;
+      let mistakes = 0;
+
+      for (const q of sessionData.questions) {
+        const rec = appState.progress[q.id];
+        if (rec && rec.lastResult) {
+          answered++;
+          if (rec.lastResult === 'correct') {
+            correct++;
+          } else if (rec.lastResult === 'wrong') {
+            mistakes++;
+          }
+        }
+      }
+
+      const percent = total > 0 ? Math.round((correct / total) * 100) : 0;
+      return { total, answered, correct, mistakes, percent };
+    }
+
+    function getLevelProgressSummary(levelObj) {
+      let totalQuestions = 0;
+      let correctQuestions = 0;
+      let totalMistakes = 0;
+
+      for (const s of levelObj.sessions) {
+        const sData = getSessionData(levelObj.id, s.number);
+        const sSum = getSessionProgressSummary(sData);
+        totalQuestions += sSum.total;
+        correctQuestions += sSum.correct;
+        totalMistakes += sSum.mistakes;
+      }
+
+      const percent = totalQuestions > 0 ? Math.round((correctQuestions / totalQuestions) * 100) : 0;
+      return { totalQuestions, correctQuestions, totalMistakes, percent };
+    }
+
+    /* =========================================================================
+       4. NAVIGATION & PRACTICE ENGINE
+    ========================================================================= */
+    function navigateToHome() {
+      appState.view = 'home';
+      appState.selectedSessionId = null;
+      appState.readingOpen = false;
+      renderApp();
+    }
+
+    function selectLevel(levelId) {
+      appState.selectedLevelId = levelId;
+      renderApp();
+    }
+
+    function openSessionHub(levelId, sessionNumber) {
+      const sData = getSessionData(levelId, sessionNumber);
+      appState.selectedLevelId = levelId;
+      appState.selectedSessionId = sData.sessionId;
+      appState.categoryFilter = 'all';
+      appState.readingOpen = false;
+      appState.view = 'session';
+      renderApp();
+    }
+
+    function setCategoryFilter(filter) {
+      appState.categoryFilter = filter;
+      renderApp();
+    }
+
+    function startPracticeRun(sessionId, filterMode) {
+      const [levelId, sPart] = sessionId.split('_s');
+      const sessionNumber = parseInt(sPart, 10);
+      const sData = getSessionData(levelId, sessionNumber);
+
+      let filtered = [...sData.questions];
+      if (filterMode === 'mcq') {
+        filtered = filtered.filter(q => q.type === 'mcq');
+      } else if (filterMode === 'scrambled') {
+        filtered = filtered.filter(q => q.type === 'scrambled');
+      } else if (filterMode === 'mistakes') {
+        filtered = filtered.filter(q => appState.progress[q.id]?.lastResult === 'wrong');
+      }
+
+      if (filtered.length === 0) {
+        filtered = [...sData.questions];
+      }
+
+      appState.selectedLevelId = levelId;
+      appState.selectedSessionId = sessionId;
+      appState.categoryFilter = filterMode;
+      appState.practiceQueue = filtered;
+      appState.currentIndex = 0;
+      appState.readingOpen = false;
+      appState.runStats = {
+        total: filtered.length,
+        correct: 0,
+        wrong: 0,
+        wrongQuestionIds: []
+      };
+      appState.view = 'practice';
+
+      setupQuestionState(filtered[0]);
+      renderApp();
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function setupQuestionState(question) {
+      appState.selectedOptionIndex = null;
+      appState.isSubmitted = false;
+      appState.isCurrentCorrect = false;
+      appState.showHint = false;
+      appState.scrambledSelectedTokens = [];
+
+      if (question.type === 'scrambled') {
+        const baseTokens = question.tokens.map((text, idx) => ({
+          uid: `tok_${idx}_${Math.random().toString(36).slice(2, 7)}`,
+          text,
+          isDistractor: false
+        }));
+
+        const distractorTokens = (question.distractors || []).map((text, idx) => ({
+          uid: `dist_${idx}_${Math.random().toString(36).slice(2, 7)}`,
+          text,
+          isDistractor: true
+        }));
+
+        // Shuffle tokens so the user orders them cleanly
+        let pool = shuffleArray([...baseTokens, ...distractorTokens]);
+        // Avoid accidentally starting already in exact order when there are no distractors
+        if (pool.length > 1 && (question.distractors || []).length === 0) {
+          const sameAsOriginal = pool.every((t, i) => t.text === question.tokens[i]);
+          if (sameAsOriginal) {
+            pool = [...pool.slice(1), pool[0]];
+          }
+        }
+        appState.scrambledPoolTokens = pool;
+      } else {
+        appState.scrambledPoolTokens = [];
+      }
+    }
+
+    function handleSelectMcqOption(optionIndex) {
+      if (appState.isSubmitted) return;
+      appState.selectedOptionIndex = optionIndex;
+      renderApp();
+    }
+
+    function handlePickScrambledToken(uid) {
+      if (appState.isSubmitted) return;
+      const idx = appState.scrambledPoolTokens.findIndex(t => t.uid === uid);
+      if (idx === -1) return;
+      const [picked] = appState.scrambledPoolTokens.splice(idx, 1);
+      appState.scrambledSelectedTokens.push(picked);
+      renderApp();
+    }
+
+    function handleRemoveScrambledToken(uid) {
+      if (appState.isSubmitted) return;
+      const idx = appState.scrambledSelectedTokens.findIndex(t => t.uid === uid);
+      if (idx === -1) return;
+      const [removed] = appState.scrambledSelectedTokens.splice(idx, 1);
+      appState.scrambledPoolTokens.push(removed);
+      renderApp();
+    }
+
+    function handleClearScrambled() {
+      if (appState.isSubmitted) return;
+      appState.scrambledPoolTokens = [
+        ...appState.scrambledPoolTokens,
+        ...appState.scrambledSelectedTokens
+      ];
+      appState.scrambledSelectedTokens = [];
+      renderApp();
+    }
+
+    function handleCheckAnswer() {
+      const question = appState.practiceQueue[appState.currentIndex];
+      if (!question || appState.isSubmitted) return;
+
+      let isCorrect = false;
+
+      if (question.type === 'mcq') {
+        if (appState.selectedOptionIndex === null) return;
+        isCorrect = appState.selectedOptionIndex === question.correctIndex;
+      } else if (question.type === 'scrambled') {
+        if (appState.scrambledSelectedTokens.length === 0) return;
+        const userSentence = appState.scrambledSelectedTokens.map(t => t.text).join(' ');
+        const targetSentence = question.correctOrder.map(i => question.tokens[i]).join(' ');
+        isCorrect = userSentence === targetSentence;
+      }
+
+      appState.isSubmitted = true;
+      appState.isCurrentCorrect = isCorrect;
+      appState.showHint = !isCorrect;
+
+      recordQuestionResult(question.id, isCorrect);
+
+      if (isCorrect) {
+        appState.runStats.correct += 1;
+      } else {
+        appState.runStats.wrong += 1;
+        if (!appState.runStats.wrongQuestionIds.includes(question.id)) {
+          appState.runStats.wrongQuestionIds.push(question.id);
+        }
+      }
+
+      renderApp();
+    }
+
+    function handleNextQuestion() {
+      if (appState.currentIndex + 1 < appState.practiceQueue.length) {
+        appState.currentIndex += 1;
+        setupQuestionState(appState.practiceQueue[appState.currentIndex]);
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        appState.view = 'summary';
+        renderApp();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function retryWrongQuestionsOnly() {
+      const [levelId, sPart] = appState.selectedSessionId.split('_s');
+      const sessionNumber = parseInt(sPart, 10);
+      const sData = getSessionData(levelId, sessionNumber);
+
+      const wrongSet = sData.questions.filter(q =>
+        appState.runStats.wrongQuestionIds.includes(q.id)
+      );
+
+      if (wrongSet.length === 0) {
+        startPracticeRun(appState.selectedSessionId, 'all');
+        return;
+      }
+
+      appState.practiceQueue = wrongSet;
+      appState.currentIndex = 0;
+      appState.runStats = {
+        total: wrongSet.length,
+        correct: 0,
+        wrong: 0,
+        wrongQuestionIds: []
+      };
+      appState.view = 'practice';
+      setupQuestionState(wrongSet[0]);
+      renderApp();
+    }
+
+    /* =========================================================================
+       5. UI RENDERERS
+    ========================================================================= */
+    function renderApp() {
+      const root = document.getElementById('app-root');
+      if (!root) return;
+
+      if (appState.view === 'home') {
+        root.innerHTML = renderHomeView();
+      } else if (appState.view === 'session') {
+        root.innerHTML = renderSessionHubView();
+      } else if (appState.view === 'practice') {
+        root.innerHTML = renderPracticeView();
+      } else if (appState.view === 'summary') {
+        root.innerHTML = renderSummaryView();
+      }
+    }
+
+    function renderHomeView() {
+      const activeLevel = BALOOT_CURRICULUM.find(l => l.id === appState.selectedLevelId) || BALOOT_CURRICULUM[0];
+      const levelSummary = getLevelProgressSummary(activeLevel);
+
+      const levelTabsHtml = BALOOT_CURRICULUM.map(lvl => {
+        const isSelected = lvl.id === activeLevel.id;
+        const sum = getLevelProgressSummary(lvl);
+        return `
+          <button
+            type="button"
+            onclick="selectLevel('${lvl.id}')"
+            class="p-3 sm:p-3.5 rounded-2xl border text-right transition flex flex-col justify-between gap-1.5 ${
+              isSelected
+                ? 'bg-teal-700 text-white border-teal-700 shadow-sm'
+                : 'bg-white text-slate-800 border-slate-200 hover:border-teal-300'
+            }"
+          >
+            <div class="flex items-center justify-between gap-2 w-full">
+              <span class="font-extrabold text-sm sm:text-base">${lvl.title}</span>
+              <span class="en-text text-xs font-bold px-2 py-0.5 rounded-lg ${
+                isSelected ? 'bg-white/20 text-white' : 'bg-teal-50 text-teal-700'
+              }">${lvl.code}</span>
+            </div>
+            <div class="flex items-center justify-between text-[11px] ${
+              isSelected ? 'text-teal-100' : 'text-slate-500'
+            }">
+              <span>${lvl.sessions.length} جلسه</span>
+              <span class="font-bold">${sum.percent}%</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      const sessionsHtml = activeLevel.sessions.map(s => {
+        const sData = getSessionData(activeLevel.id, s.number);
+        const sum = getSessionProgressSummary(sData);
+
+        return `
+          <button
+            type="button"
+            onclick="openSessionHub('${activeLevel.id}', ${s.number})"
+            class="w-full p-4 rounded-2xl bg-white border border-slate-200 hover:border-teal-400 hover:shadow-xs transition text-right flex items-center justify-between gap-3 group"
+          >
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 group-hover:bg-teal-50 group-hover:text-teal-800 transition">
+                  جلسه ${s.number}
+                </span>
+                <span class="text-[11px] text-slate-400">${sum.total} تمرین</span>
+                ${
+                  sum.mistakes > 0
+                    ? `<span class="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">${sum.mistakes} غلط</span>`
+                    : ''
+                }
+              </div>
+              <p class="font-bold text-sm sm:text-base text-slate-800 truncate">${s.topic}</p>
+            </div>
+
+            <div class="flex items-center gap-3 shrink-0">
+              <div class="text-left">
+                <div class="text-sm font-extrabold text-teal-700">${sum.percent}%</div>
+                <div class="text-[11px] text-slate-400">${sum.correct}/${sum.total}</div>
+              </div>
+              <span class="w-8 h-8 rounded-xl bg-slate-50 group-hover:bg-teal-700 group-hover:text-white text-slate-500 flex items-center justify-center font-bold transition">
+                ←
+              </span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      return `
+        <div class="space-y-5 animate-fade-up">
+          <!-- Level Selector Grid -->
+          <section>
+            <div class="flex items-center justify-between mb-2.5">
+              <h1 class="text-base sm:text-lg font-extrabold text-slate-900">انتخاب سطح دوره</h1>
+            </div>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+              ${levelTabsHtml}
+            </div>
+          </section>
+
+          <!-- Selected Level Summary Strip -->
+          <section class="p-4 rounded-3xl bg-white border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <div class="flex items-center gap-2">
+                <span class="font-extrabold text-base text-slate-900">${activeLevel.title}</span>
+                <span class="en-text text-xs font-semibold px-2 py-0.5 rounded-md bg-slate-100 text-slate-700">${activeLevel.code}</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5">${activeLevel.faSubtitle}</p>
+            </div>
+            <div class="flex items-center gap-4 text-xs">
+              <div>
+                <span class="text-slate-400 block">پیشرفت سطح</span>
+                <span class="font-extrabold text-base text-teal-700">${levelSummary.percent}%</span>
+              </div>
+              <div>
+                <span class="text-slate-400 block">پاسخ صحیح</span>
+                <span class="font-extrabold text-base text-slate-800">${levelSummary.correctQuestions} / ${levelSummary.totalQuestions}</span>
+              </div>
+            </div>
+          </section>
+
+          <!-- Sessions List -->
+          <section>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-800 mb-2.5">جلسات ${activeLevel.title}</h2>
+            <div class="space-y-2.5">
+              ${sessionsHtml}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderSessionHubView() {
+      const [levelId, sPart] = appState.selectedSessionId.split('_s');
+      const sessionNumber = parseInt(sPart, 10);
+      const sData = getSessionData(levelId, sessionNumber);
+      const sum = getSessionProgressSummary(sData);
+
+      const mcqCount = sData.questions.filter(q => q.type === 'mcq').length;
+      const scrambledCount = sData.questions.filter(q => q.type === 'scrambled').length;
+
+      return `
+        <div class="space-y-4 animate-fade-up">
+          <div class="flex items-center justify-between">
+            <button
+              type="button"
+              onclick="navigateToHome()"
+              class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 text-xs sm:text-sm font-bold flex items-center gap-1.5 transition"
+            >
+              <span>→</span>
+              <span>بازگشت به لیست جلسات</span>
+            </button>
+            <span class="en-text text-xs font-bold px-2.5 py-1 rounded-xl bg-teal-50 text-teal-700 border border-teal-200">
+              ${sData.levelTitle} • Session ${sData.sessionNumber}
+            </span>
+          </div>
+
+          <!-- Session Header Card -->
+          <div class="p-5 rounded-3xl bg-white border border-slate-200 space-y-4">
+            <div>
+              <p class="text-xs font-bold text-teal-700 mb-1">جلسه ${sData.sessionNumber}</p>
+              <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">${sData.topic}</h1>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 text-center">
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                <span class="text-xs text-slate-500 block">کل تمرین‌ها</span>
+                <span class="font-extrabold text-base sm:text-lg text-slate-900">${sum.total}</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-emerald-50/70 border border-emerald-100">
+                <span class="text-xs text-emerald-700 block">درست</span>
+                <span class="font-extrabold text-base sm:text-lg text-emerald-700">${sum.correct}</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-rose-50/70 border border-rose-100">
+                <span class="text-xs text-rose-700 block">غلط</span>
+                <span class="font-extrabold text-base sm:text-lg text-rose-700">${sum.mistakes}</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Practice Mode Buttons -->
+          <div class="space-y-2.5">
+            <h2 class="text-sm font-extrabold text-slate-800">انتخاب حالت تمرین</h2>
+
+            <button
+              type="button"
+              onclick="startPracticeRun('${sData.sessionId}', 'all')"
+              class="w-full p-4 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-bold text-sm sm:text-base shadow-xs transition flex items-center justify-between"
+            >
+              <span>شروع همه تمرین‌های جلسه</span>
+              <span class="text-xs bg-white/20 px-2.5 py-1 rounded-xl">${sum.total} سؤال</span>
+            </button>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <button
+                type="button"
+                onclick="startPracticeRun('${sData.sessionId}', 'mcq')"
+                class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-teal-400 text-right transition flex items-center justify-between"
+              >
+                <div>
+                  <span class="font-bold text-sm text-slate-800 block">سؤالات چندگزینه‌ای</span>
+                  <span class="text-xs text-slate-500">MCQ & T/F/NG</span>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700">${mcqCount}</span>
+              </button>
+
+              <button
+                type="button"
+                onclick="startPracticeRun('${sData.sessionId}', 'scrambled')"
+                class="p-4 rounded-2xl bg-white border border-slate-200 hover:border-teal-400 text-right transition flex items-center justify-between"
+              >
+                <div>
+                  <span class="font-bold text-sm text-slate-800 block">مرتب‌سازی کلمات</span>
+                  <span class="en-text text-xs text-slate-500">Scrambled</span>
+                </div>
+                <span class="text-xs font-bold px-2.5 py-1 rounded-xl bg-slate-100 text-slate-700">${scrambledCount}</span>
+              </button>
+            </div>
+
+            ${
+              sum.mistakes > 0
+                ? `
+                  <button
+                    type="button"
+                    onclick="startPracticeRun('${sData.sessionId}', 'mistakes')"
+                    class="w-full p-4 rounded-2xl bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-800 font-bold text-sm transition flex items-center justify-between"
+                  >
+                    <span>مرور فقط غلط‌های این جلسه</span>
+                    <span class="text-xs font-extrabold px-2.5 py-1 rounded-xl bg-rose-200/70">${sum.mistakes} سؤال</span>
+                  </button>
+                `
+                : ''
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPracticeView() {
+      const [levelId, sPart] = appState.selectedSessionId.split('_s');
+      const sessionNumber = parseInt(sPart, 10);
+      const sData = getSessionData(levelId, sessionNumber);
+      const question = appState.practiceQueue[appState.currentIndex];
+
+      if (!question) {
+        return renderSessionHubView();
+      }
+
+      const totalInRun = appState.practiceQueue.length;
+      const currentNum = appState.currentIndex + 1;
+      const progressPercent = Math.round((currentNum / totalInRun) * 100);
+
+      const categoryLabelMap = {
+        reading: 'درک مطلب',
+        vocabulary: 'واژگان',
+        grammar: 'گرامر'
+      };
+
+      const categoryBadge = categoryLabelMap[question.category] || 'تمرین';
+
+      // Collapsible Reading Passage Drawer if session has a reading text
+      const readingSectionHtml = sData.reading
+        ? `
+          <div class="rounded-2xl bg-white border border-slate-200 overflow-hidden">
+            <button
+              type="button"
+              onclick="toggleReadingDrawer()"
+              class="w-full px-4 py-3 flex items-center justify-between text-right hover:bg-slate-50 transition"
+            >
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-extrabold px-2 py-0.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200">متن</span>
+                <span class="en-text font-semibold text-sm text-slate-800">${sData.reading.title}</span>
+              </div>
+              <span class="text-xs font-bold text-teal-700">${appState.readingOpen ? 'بستن متن ▲' : 'مشاهده متن ▼'}</span>
+            </button>
+            ${
+              appState.readingOpen
+                ? `
+                  <div class="px-4 pb-4 pt-2 border-t border-slate-100 space-y-2.5 bg-amber-50/30 en-text text-sm leading-relaxed text-slate-700">
+                    ${sData.reading.paragraphs.map(p => `<p>${p}</p>`).join('')}
+                  </div>
+                `
+                : ''
+            }
+          </div>
+        `
+        : '';
+
+      // Question body: either MCQ or Scrambled
+      let bodyHtml = '';
+
+      if (question.type === 'mcq') {
+        const optionsHtml = question.options.map((opt, idx) => {
+          let btnClass = 'bg-white border-slate-200 text-slate-800 hover:border-teal-400';
+
+          if (!appState.isSubmitted && appState.selectedOptionIndex === idx) {
+            btnClass = 'bg-teal-50 border-teal-600 text-teal-950 ring-2 ring-teal-500/20';
+          } else if (appState.isSubmitted) {
+            if (idx === question.correctIndex) {
+              btnClass = 'bg-emerald-50 border-emerald-500 text-emerald-950 font-semibold';
+            } else if (idx === appState.selectedOptionIndex && idx !== question.correctIndex) {
+              btnClass = 'bg-rose-50 border-rose-500 text-rose-950';
+            } else {
+              btnClass = 'bg-white border-slate-200 text-slate-400 opacity-75';
+            }
+          }
+
+          return `
+            <button
+              type="button"
+              ${appState.isSubmitted ? 'disabled' : ''}
+              onclick="handleSelectMcqOption(${idx})"
+              class="w-full p-3.5 sm:p-4 rounded-2xl border text-left transition flex items-center justify-between gap-3 ${btnClass}"
+            >
+              <span class="en-text text-sm sm:text-base flex-1">${opt}</span>
+              <span class="w-7 h-7 rounded-xl border border-current/20 flex items-center justify-center text-xs font-bold shrink-0">
+                ${idx + 1}
+              </span>
+            </button>
+          `;
+        }).join('');
+
+        bodyHtml = `
+          <p class="en-text text-base sm:text-lg font-semibold text-slate-900 leading-relaxed mb-4">
+            ${question.prompt}
+          </p>
+          <div class="space-y-2.5">
+            ${optionsHtml}
+          </div>
+        `;
+      } else if (question.type === 'scrambled') {
+        const selectedAreaHtml = appState.scrambledSelectedTokens.length > 0
+          ? appState.scrambledSelectedTokens.map(tok => `
+              <button
+                type="button"
+                ${appState.isSubmitted ? 'disabled' : ''}
+                onclick="handleRemoveScrambledToken('${tok.uid}')"
+                class="token-pill en-text px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-teal-700 text-white font-semibold text-xs sm:text-sm shadow-xs hover:bg-teal-800"
+              >
+                ${tok.text}
+              </button>
+            `).join('')
+          : `<span class="text-xs text-slate-400 py-1.5">کلمه‌ها را به ترتیب لمس کنید تا جمله ساخته شود...</span>`;
+
+        const poolAreaHtml = appState.scrambledPoolTokens.map(tok => `
+          <button
+            type="button"
+            ${appState.isSubmitted ? 'disabled' : ''}
+            onclick="handlePickScrambledToken('${tok.uid}')"
+            class="token-pill en-text px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-white border border-slate-300 text-slate-800 font-semibold text-xs sm:text-sm hover:border-teal-500 hover:bg-teal-50/50"
+          >
+            ${tok.text}
+          </button>
+        `).join('');
+
+        const expectedSentence = question.correctOrder.map(i => question.tokens[i]).join(' ');
+
+        bodyHtml = `
+          <p class="text-xs sm:text-base font-bold text-slate-800 mb-3 leading-relaxed">
+            ${question.instruction || 'کلمات را به ترتیب صحیح بچینید:'}
+          </p>
+
+          <!-- Answer Construction Slot -->
+          <div class="min-h-[76px] w-full p-3 sm:p-3.5 rounded-2xl bg-slate-50 border-2 border-dashed border-slate-300 flex flex-wrap items-center gap-1.5 sm:gap-2 mb-3" dir="ltr">
+            ${selectedAreaHtml}
+          </div>
+
+          <!-- Clear Button -->
+          ${
+            !appState.isSubmitted && appState.scrambledSelectedTokens.length > 0
+              ? `
+                <div class="flex justify-end mb-3">
+                  <button
+                    type="button"
+                    onclick="handleClearScrambled()"
+                    class="text-xs font-bold text-slate-600 hover:text-slate-900 px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 transition"
+                  >
+                    پاک کردن ترتیب
+                  </button>
+                </div>
+              `
+              : ''
+          }
+
+          <!-- Available Word Tokens Pool -->
+          <div class="w-full p-3 sm:p-3.5 rounded-2xl bg-slate-100/80 border border-slate-200 flex flex-wrap items-center gap-1.5 sm:gap-2" dir="ltr">
+            ${poolAreaHtml}
+          </div>
+
+          ${
+            appState.isSubmitted && !appState.isCurrentCorrect
+              ? `
+                <div class="mt-3 p-3 rounded-2xl bg-emerald-50 border border-emerald-200">
+                  <span class="text-xs font-bold text-emerald-800 block mb-1">ترتیب صحیح:</span>
+                  <p class="en-text text-xs sm:text-sm font-bold text-emerald-950">${expectedSentence}</p>
+                </div>
+              `
+              : ''
+          }
+        `;
+      }
+
+      // Single short 1-line hint shown ONLY when answer is wrong
+      const wrongHintHtml = appState.isSubmitted && !appState.isCurrentCorrect && question.hint
+        ? `
+          <div class="mt-3.5 p-3 rounded-2xl bg-amber-50 border border-amber-200 text-xs sm:text-sm text-amber-950 font-medium">
+            <span class="font-bold">نکته کوتاه:</span> ${question.hint}
+          </div>
+        `
+        : '';
+
+      const feedbackBannerHtml = appState.isSubmitted
+        ? `
+          <div class="mt-4 p-3.5 rounded-2xl flex items-center justify-between gap-2 ${
+            appState.isCurrentCorrect
+              ? 'bg-emerald-50 border border-emerald-200 text-emerald-900'
+              : 'bg-rose-50 border border-rose-200 text-rose-900'
+          }">
+            <span class="font-extrabold text-sm">
+              ${appState.isCurrentCorrect ? '✓ پاسخ صحیح است' : '✕ پاسخ نیاز به اصلاح دارد'}
+            </span>
+            <span class="text-xs font-semibold opacity-80">
+              ${question.type === 'mcq' ? 'چندگزینه‌ای' : 'مرتب‌سازی'}
+            </span>
+          </div>
+          ${wrongHintHtml}
+        `
+        : '';
+
+      const canSubmit = question.type === 'mcq'
+        ? appState.selectedOptionIndex !== null
+        : appState.scrambledSelectedTokens.length > 0;
+
+      return `
+        <div class="space-y-4 animate-fade-up">
+          <!-- Top Progress & Exit Bar -->
+          <div class="flex items-center justify-between gap-3">
+            <button
+              type="button"
+              onclick="openSessionHub('${levelId}', ${sessionNumber})"
+              class="px-3 py-1.5 rounded-xl bg-white border border-slate-200 text-slate-600 hover:bg-slate-100 text-xs font-bold transition"
+            >
+              خروج از تمرین
+            </button>
+            <div class="text-xs font-extrabold text-slate-700">
+              سؤال ${currentNum} از ${totalInRun}
+            </div>
+          </div>
+
+          <!-- Progress Bar -->
+          <div class="w-full h-2.5 rounded-full bg-slate-200 overflow-hidden">
+            <div
+              class="h-full bg-teal-700 transition-all duration-300"
+              style="width: ${progressPercent}%"
+            ></div>
+          </div>
+
+          ${readingSectionHtml}
+
+          <!-- Question Card -->
+          <div class="p-5 rounded-3xl bg-white border border-slate-200 shadow-2xs">
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="text-xs font-bold px-2.5 py-1 rounded-xl bg-teal-50 text-teal-800 border border-teal-100">
+                ${categoryBadge}
+              </span>
+              <span class="en-text text-xs text-slate-400">
+                ${sData.levelTitle} • S${sData.sessionNumber}
+              </span>
+            </div>
+
+            ${bodyHtml}
+            ${feedbackBannerHtml}
+          </div>
+
+          <!-- Action Footer Button -->
+          <div class="pt-1">
+            ${
+              !appState.isSubmitted
+                ? `
+                  <button
+                    type="button"
+                    ${canSubmit ? '' : 'disabled'}
+                    onclick="handleCheckAnswer()"
+                    class="w-full py-3.5 px-5 rounded-2xl font-extrabold text-sm sm:text-base transition shadow-xs ${
+                      canSubmit
+                        ? 'bg-teal-700 hover:bg-teal-800 text-white cursor-pointer'
+                        : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                    }"
+                  >
+                    بررسی پاسخ
+                  </button>
+                `
+                : `
+                  <button
+                    type="button"
+                    onclick="handleNextQuestion()"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white font-extrabold text-sm sm:text-base transition shadow-xs"
+                  >
+                    ${currentNum < totalInRun ? 'سؤال بعدی ←' : 'مشاهده نتیجه تمرین'}
+                  </button>
+                `
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleReadingDrawer() {
+      appState.readingOpen = !appState.readingOpen;
+      renderApp();
+    }
+
+    function renderSummaryView() {
+      const [levelId, sPart] = appState.selectedSessionId.split('_s');
+      const sessionNumber = parseInt(sPart, 10);
+      const sData = getSessionData(levelId, sessionNumber);
+      const { total, correct, wrong } = appState.runStats;
+      const accuracy = total > 0 ? Math.round((correct / total) * 100) : 0;
+
+      return `
+        <div class="space-y-4 animate-fade-up">
+          <div class="p-6 rounded-3xl bg-white border border-slate-200 text-center space-y-4">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-teal-50 text-teal-700 font-extrabold text-xl border border-teal-200">
+              ${accuracy}%
+            </div>
+
+            <div>
+              <h1 class="text-lg sm:text-xl font-extrabold text-slate-900">پایان نوبت تمرین</h1>
+              <p class="text-xs sm:text-sm text-slate-500 mt-1">
+                ${sData.levelTitle} • جلسه ${sData.sessionNumber}: ${sData.topic}
+              </p>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2.5 pt-1">
+              <div class="p-3 rounded-2xl bg-slate-50 border border-slate-100">
+                <span class="text-xs text-slate-500 block">تعداد کل</span>
+                <span class="font-extrabold text-base sm:text-lg text-slate-900">${total}</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-emerald-50 border border-emerald-100">
+                <span class="text-xs text-emerald-700 block">درست</span>
+                <span class="font-extrabold text-base sm:text-lg text-emerald-700">${correct}</span>
+              </div>
+              <div class="p-3 rounded-2xl bg-rose-50 border border-rose-100">
+                <span class="text-xs text-rose-700 block">غلط</span>
+                <span class="font-extrabold text-base sm:text-lg text-rose-700">${wrong}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            ${
+              wrong > 0
+                ? `
+                  <button
+                    type="button"
+                    onclick="retryWrongQuestionsOnly()"
+                    class="w-full py-3.5 px-5 rounded-2xl bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-sm sm:text-base transition"
+                  >
+                    تمرین مجدد فقط غلط‌های این نوبت (${wrong})
+                  </button>
+                `
+                : ''
+            }
+
+            <button
+              type="button"
+              onclick="startPracticeRun('${sData.sessionId}', 'all')"
+              class="w-full py-3.5 px-5 rounded-2xl bg-teal-700 hover:bg-teal-800 text-white font-extrabold text-sm sm:text-base transition"
+            >
+              تکرار دوباره همه تمرین‌های جلسه
+            </button>
+
+            <button
+              type="button"
+              onclick="navigateToHome()"
+              class="w-full py-3 px-5 rounded-2xl bg-white hover:bg-slate-100 text-slate-800 border border-slate-200 font-bold text-sm transition"
+            >
+              بازگشت به صفحه اصلی سطوح و جلسات
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+       6. INITIALIZATION
+    ========================================================================= */
+    window.addEventListener('DOMContentLoaded', () => {
+      setupWebAppManifest();
+      loadProgress();
+      renderApp();
+    });
+  </script>
+</body>
+</html>
