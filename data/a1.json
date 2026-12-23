@@ -2,7 +2,7 @@
   "sessions": [
     {
       "number": 1,
-      "topic": "احوال‌پرسی، الفبا و اعداد",
+      "topic": "احوال‌پرسی و الفبا ",
       "reading": null,
       "questions": [
   {"id": "roots1_s01_j01", "type": "mcq", "prompt": "الفبای انگلیسی چند حرف دارد؟", "options": ["۲۴", "۳۲", "۲۶", "۲۸"], "correctIndex": 2, "hint": "الفبای انگلیسی ۲۶ حرف دارد."},
