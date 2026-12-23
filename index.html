@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#3F6212" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Baloot" />
+  <title>بلوط | بانک تمرین زبان انگلیسی (A1 تا B2)</title>
+
+  <!-- لوگوی اختصاصی برای تب مرورگر و صفحه اصلی گوشی -->
+  <link rel="icon" type="image/png" href="coloredlogowbg.png" />
+  <link rel="apple-touch-icon" href="coloredlogowbg.png" />
+  <link id="dynamic-manifest" rel="manifest" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="js/tailwind-config.js"></script>
+
+  <!-- فونت فارسی وزیرمتن و انگلیسی Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- هدر ثابت بالای صفحه -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200">
+    <div class="w-full max-w-2xl mx-auto px-3.5 py-2.5 flex items-center justify-between gap-2">
+      <button onclick="navigateToHome()" class="flex items-center gap-2.5 text-right min-w-0">
+        <div class="w-10 h-10 rounded-2xl bg-baloot-50 border border-baloot-200 flex items-center justify-center shrink-0 overflow-hidden p-0.5">
+          <img
+            src="coloredlogowbg.png"
+            alt="لوگوی بلوط"
+            class="w-full h-full object-contain"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <span class="hidden w-full h-full items-center justify-center font-en font-bold text-base text-baloot-700">B</span>
+        </div>
+        <div class="min-w-0">
+          <h1 class="text-sm sm:text-base font-extrabold text-stone-900 leading-tight truncate">بلوط | بانک تمرین</h1>
+          <p class="text-[11px] text-stone-500 truncate">ریشه‌دار در تمرین، شکوفا در مکالمه</p>
+        </div>
+      </button>
+
+      <div class="flex items-center gap-1.5 shrink-0">
+        <div class="bg-baloot-50 border border-baloot-200 px-2.5 py-1.5 rounded-xl flex items-center gap-1.5">
+          <span class="text-[11px] text-stone-600">امتیاز:</span>
+          <span id="header-xp" class="text-xs font-extrabold text-baloot-700">۰</span>
+        </div>
+        <button
+          onclick="openResetModal()"
+          title="پاک کردن پیشرفت"
+          class="p-2 rounded-xl border border-stone-200 text-stone-500 hover:text-rose-600 hover:bg-rose-50 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- محتوای اصلی -->
+  <main id="app-main" class="flex-1 w-full max-w-2xl mx-auto px-3.5 py-4 pb-10">
+    <!-- نماهای پویا اینجا رندر می‌شوند -->
+  </main>
+
+  <!-- پنجره تایید بازنشانی -->
+  <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/50 p-4">
+    <div class="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-stone-200 animate-card">
+      <h3 class="text-base font-bold text-stone-900 mb-2">بازنشانی پیشرفت تمرین‌ها</h3>
+      <p class="text-xs sm:text-sm text-stone-600 leading-relaxed mb-4">
+        آیا مطمئن هستید که می‌خواهید تمام امتیازها و سابقه تمرین‌های حل‌شده را پاک کنید؟
+      </p>
+      <div class="flex items-center justify-end gap-2">
+        <button onclick="closeResetModal()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-stone-700 bg-stone-100 hover:bg-stone-200">
+          انصراف
+        </button>
+        <button onclick="confirmResetProgress()" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-white bg-rose-600 hover:bg-rose-700">
+          بله، پاک شود
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/pwa.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
