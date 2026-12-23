@@ -288,7 +288,6 @@ function renderHomeView() {
       <div class="space-y-2.5">
         <div class="flex items-center justify-between px-1">
           <h2 class="text-sm font-bold text-stone-800">جلسات ${currentLevel.title}</h2>
-          <span class="text-[11px] text-stone-500">هر جلسه ۲۰+ تمرین ترکیبی</span>
         </div>
 
         <div class="grid grid-cols-1 gap-2.5">
