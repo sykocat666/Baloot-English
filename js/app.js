@@ -279,7 +279,6 @@ function renderHomeView() {
                 <span class="text-[11px] ${active ? 'text-baloot-100' : 'text-stone-400'}">${lvl.sessions.length.toLocaleString('fa-IR')} جلسه</span>
               </div>
               <span class="font-en text-sm font-bold block">${lvl.title}</span>
-              <span class="text-[11px] ${active ? 'text-baloot-100' : 'text-stone-500'} truncate">${lvl.subtitle}</span>
             </button>
           `;
         }).join('')}
@@ -288,7 +287,7 @@ function renderHomeView() {
       <!-- لیست جلسات سطح انتخاب‌شده -->
       <div class="space-y-2.5">
         <div class="flex items-center justify-between px-1">
-          <h2 class="text-sm font-bold text-stone-800">جلسات ${currentLevel.title} (${currentLevel.subtitle})</h2>
+          <h2 class="text-sm font-bold text-stone-800">جلسات ${currentLevel.title}</h2>
           <span class="text-[11px] text-stone-500">هر جلسه ۲۰+ تمرین ترکیبی</span>
         </div>
 
