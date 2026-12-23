@@ -54,7 +54,7 @@
   {"id": "roots1_s01_j47", "type": "scrambled", "instruction": "اسم Ali را هجی کن:", "tokens": ["A", "L", "I"], "correctOrder": [0, 1, 2], "distractors": ["E"], "hint": "A-L-I"},
   {"id": "roots1_s01_j48", "type": "scrambled", "instruction": "حروف را به ترتیب الفبا بچین:", "tokens": ["A", "B", "C", "D", "E"], "correctOrder": [0, 1, 2, 3, 4], "distractors": ["G"], "hint": "ترتیب: A, B, C, D, E"},
   {"id": "roots1_s01_j49", "type": "scrambled", "instruction": "حروف را به ترتیب الفبا بچین:", "tokens": ["P", "Q", "R", "S", "T"], "correctOrder": [0, 1, 2, 3, 4], "distractors": ["V"], "hint": "ترتیب: P, Q, R, S, T"},
-  {"id": "roots1_s01_j50", "type": "scrambled", "instruction": "حروف کوچک را به ترتیب الفبا بچین:", "tokens": ["u", "v", "w", "x", "y", "z"], "correctOrder": [0, 1, 2, 3, 4, 5], "hint": "ترتیب: u, v, w, x, y, z"}
+  {"id": "roots1_s01_j50", "type": "scrambled", "instruction": "حروف کوچک را به ترتیب الفبا بچین:", "tokens": ["u", "v", "w", "x", "y", "z"], "correctOrder": [0, 1, 2, 3, 4, 5],"distractors": ["a"], "hint": "ترتیب: u, v, w, x, y, z"}
 ]
     },
     {
