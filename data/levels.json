@@ -3,7 +3,6 @@
     "id": "roots1",
     "code": "A1",
     "title": "Roots 1",
-    "subtitle": "پایه اول (مبتدی)",
     "badgeColor": "bg-emerald-100 text-emerald-800 border-emerald-200",
     "file": "a1.json"
   },
@@ -11,7 +10,6 @@
     "id": "roots2",
     "code": "A2",
     "title": "Roots 2",
-    "subtitle": "پایه دوم (پیش‌متوسط)",
     "badgeColor": "bg-teal-100 text-teal-800 border-teal-200",
     "file": "a2.json"
   },
@@ -19,7 +17,6 @@
     "id": "trunks1",
     "code": "B1",
     "title": "Trunks 1",
-    "subtitle": "تنه اول (متوسط)",
     "badgeColor": "bg-amber-100 text-amber-800 border-amber-200",
     "file": "b1.json"
   },
@@ -27,7 +24,6 @@
     "id": "trunks2",
     "code": "B2",
     "title": "Trunks 2",
-    "subtitle": "تنه دوم (فوق‌متوسط)",
     "badgeColor": "bg-baloot-100 text-baloot-700 border-baloot-200",
     "file": "b2.json"
   }
