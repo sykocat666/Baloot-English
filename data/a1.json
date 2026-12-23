@@ -49,7 +49,7 @@
   {"id": "roots1_s01_j42", "type": "scrambled", "instruction": "سؤال درباره‌ی اسم را بساز:", "tokens": ["What's", "your", "name?"], "correctOrder": [0, 1, 2], "distractors": ["How"], "hint": "اسمت چیه؟"},
   {"id": "roots1_s01_j43", "type": "scrambled", "instruction": "معرفی را مرتب کن:", "tokens": ["My", "name", "is", "Sara."], "correctOrder": [0, 1, 2, 3], "distractors": ["you"], "hint": "اسم من ساراست."},
   {"id": "roots1_s01_j44", "type": "scrambled", "instruction": "سؤال هجی کردن را مرتب کن:", "tokens": ["How", "do", "you", "spell", "it?"], "correctOrder": [0, 1, 2, 3, 4], "distractors": ["name"], "hint": "چطوری هجی میشه؟"},
-  {"id": "roots1_s01_j45", "type": "scrambled", "instruction": "جمله را مرتب کن:", "tokens": ["I'm", "good,", "thanks.", "Bye!"], "correctOrder": [0, 1, 2, 3], "distractors": ["night"], "hint": "خوبم، مرسی. خداحافظ!"},
+  {"id": "roots1_s01_j45", "type": "scrambled", "instruction": "جمله را مرتب کن:", "tokens": ["I'm", "good,", "thanks."], "correctOrder": [0, 1, 2], "distractors": ["night"], "hint": "خوبم، مرسی. خداحافظ!"},
   {"id": "roots1_s01_j46", "type": "scrambled", "instruction": "اسم Sara را هجی کن:", "tokens": ["S", "A", "R", "A"], "correctOrder": [0, 1, 2, 3], "distractors": ["E"], "hint": "S-A-R-A"},
   {"id": "roots1_s01_j47", "type": "scrambled", "instruction": "اسم Ali را هجی کن:", "tokens": ["A", "L", "I"], "correctOrder": [0, 1, 2], "distractors": ["E"], "hint": "A-L-I"},
   {"id": "roots1_s01_j48", "type": "scrambled", "instruction": "حروف را به ترتیب الفبا بچین:", "tokens": ["A", "B", "C", "D", "E"], "correctOrder": [0, 1, 2, 3, 4], "distractors": ["G"], "hint": "ترتیب: A, B, C, D, E"},
