@@ -324,7 +324,7 @@
   "Hello, everyone! My name is Reza and I'm twenty-two years old. This semester I'm studying English at a language school, and I take classes four days a week. I usually get up at seven, and I often listen to English podcasts on the bus.",
   "Last weekend, my friends and I went to a small village near Shiraz. While we were walking in the mountains, it suddenly started to rain, so we ran to a tiny café. First, we ordered hot tea. After that, we played cards for two hours. In the end, the rain stopped, and we had a wonderful evening.",
   "I've already learned a lot of new words this month, but I haven't finished my project yet. I've never written a blog before, so please be kind to me! What about you? Have you ever kept a blog?"
-]},,
+]},
       "questions": [
   {"id": "trunks1_s06_j01", "type": "mcq", "prompt": "Reza is studying English at a language school.", "options": ["True", "False", "Not Given"], "correctIndex": 0, "hint": "Paragraph 1.", "needsReading": true},
   {"id": "trunks1_s06_j02", "type": "mcq", "prompt": "He listens to English podcasts on the bus.", "options": ["True", "False", "Not Given"], "correctIndex": 0, "hint": "Paragraph 1.", "needsReading": true},
