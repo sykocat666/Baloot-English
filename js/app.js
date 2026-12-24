@@ -102,6 +102,9 @@ function startPracticeRun(mode = 'mixed') {
   renderApp();
 }
 
+/* جهت متن: اگر بیرون از پرانتزها حرف فارسی باشد راست‌چین */
+const textDir = t => /[\u0600-\u06FF]/.test(String(t).replace(/\([^)]*\)/g, '')) ? 'rtl' : 'ltr';
+
 function prepareQuestionState() {
   const q = appState.queue[appState.currentIndex];
   appState.selectedOptionIndex = null;
@@ -117,6 +120,13 @@ function prepareQuestionState() {
     appState.scrambledTokens = shuffleArray(allWords);
   } else {
     appState.scrambledTokens = [];
+  }
+
+  // جابه‌جا کردن گزینه‌ها (به جز True/False)
+  if (q && q.type === 'mcq' && !q.options.includes('True')) {
+    const correct = q.options[q.correctIndex];
+    const options = shuffleArray(q.options);
+    appState.queue[appState.currentIndex] = { ...q, options, correctIndex: options.indexOf(correct) };
   }
 }
 
@@ -419,7 +429,7 @@ function renderPracticeView() {
 
   if (q.type === 'mcq') {
     questionBodyHtml = `
-      <div dir="auto" class="text-base sm:text-lg font-semibold text-stone-900 leading-relaxed bg-stone-50 p-4 rounded-2xl border border-stone-200/80">
+      <div dir="${textDir(q.prompt)}" class="text-base sm:text-lg font-semibold text-stone-900 leading-relaxed bg-stone-50 p-4 rounded-2xl border border-stone-200/80">
         ${q.prompt}
       </div>
 
@@ -442,7 +452,7 @@ function renderPracticeView() {
             <button
               onclick="selectMcqOption(${idx})"
               ${appState.isAnswered ? 'disabled' : ''}
-              dir="auto" class="w-full p-3.5 rounded-2xl border-2 text-start text-sm sm:text-base transition flex items-center justify-between gap-3 ${btnClass}"
+              dir="${textDir(opt)}" class="w-full p-3.5 rounded-2xl border-2 text-start text-sm sm:text-base transition flex items-center justify-between gap-3 ${btnClass}"
             >
               <span>${opt}</span>
               <span class="w-6 h-6 rounded-full border flex items-center justify-center text-xs font-bold shrink-0 ${
@@ -466,7 +476,7 @@ function renderPracticeView() {
     }));
 
     questionBodyHtml = `
-      <p dir="auto" class="text-xs sm:text-sm font-bold text-stone-700 mb-3">${q.instruction || 'کلمات را به ترتیب صحیح بچینید:'}</p>
+      <p dir="${textDir(q.instruction || 'کلمات')}" class="text-xs sm:text-sm font-bold text-stone-700 mb-3">${q.instruction || 'کلمات را به ترتیب صحیح بچینید:'}</p>
 
       <!-- باکس پاسخ ساخته‌شده -->
       <div class="ltr-box min-h-[72px] p-3 rounded-2xl bg-stone-50 border-2 border-dashed border-stone-300 flex flex-wrap items-center gap-2">
@@ -582,7 +592,7 @@ function renderPracticeView() {
                 ? `<p class="ltr-box text-xs sm:text-sm font-semibold text-stone-800 bg-white/80 p-2 rounded-xl mb-1.5">Correct: ${q.tokens.join(' ')}</p>`
                 : ''
             }
-            ${q.hint ? `<p dir="auto" class="text-xs leading-relaxed opacity-90">${q.hint}</p>` : ''}
+            ${q.hint ? `<p dir="${textDir(q.hint)}" class="text-xs leading-relaxed opacity-90">${q.hint}</p>` : ''}
           </div>
         ` : ''}
 
