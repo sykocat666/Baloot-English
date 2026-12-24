@@ -466,7 +466,7 @@ function renderPracticeView() {
     }));
 
     questionBodyHtml = `
-      <p class="text-xs sm:text-sm font-bold text-stone-700 mb-3">${q.instruction || 'کلمات را به ترتیب صحیح بچینید:'}</p>
+      <p dir="auto" class="text-xs sm:text-sm font-bold text-stone-700 mb-3">${q.instruction || 'کلمات را به ترتیب صحیح بچینید:'}</p>
 
       <!-- باکس پاسخ ساخته‌شده -->
       <div class="ltr-box min-h-[72px] p-3 rounded-2xl bg-stone-50 border-2 border-dashed border-stone-300 flex flex-wrap items-center gap-2">
@@ -582,7 +582,7 @@ function renderPracticeView() {
                 ? `<p class="ltr-box text-xs sm:text-sm font-semibold text-stone-800 bg-white/80 p-2 rounded-xl mb-1.5">Correct: ${q.tokens.join(' ')}</p>`
                 : ''
             }
-            ${q.hint ? `<p class="text-xs leading-relaxed opacity-90">${q.hint}</p>` : ''}
+            ${q.hint ? `<p dir="auto" class="text-xs leading-relaxed opacity-90">${q.hint}</p>` : ''}
           </div>
         ` : ''}
 
