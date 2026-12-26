@@ -27,4 +27,11 @@
     "badgeColor": "bg-baloot-100 text-baloot-700 border-baloot-200",
     "file": "b2.json"
   }
+  {
+  "id": "crown1",
+  "code": "C1",
+  "title": "Crown 1",
+  "badgeColor": "bg-violet-100 text-violet-800 border-violet-200",
+  "file": "c1.json"
+}
 ]
