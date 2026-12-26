@@ -270,7 +270,7 @@ function renderHomeView() {
       </div>
 
       <!-- تب انتخاب سطح -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
         ${BALOOT_CURRICULUM.map(lvl => {
           const active = lvl.id === currentLevel.id;
           return `
